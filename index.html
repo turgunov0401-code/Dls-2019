@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DLS 19 Classic Edition — Gareth Bale & Klub</title>
+  <title>DLS 19 — Gareth Bale & Klub</title>
   <style>
     :root {
-      --bg-dark: #061321;
-      --bg-mid: #0c243d;
-      --card-bg: #102e4d;
-      --card-hover: #163c63;
-      --neon-cyan: #00f0ff;
-      --neon-lime: #8aff80;
-      --gold: #ffd166;
-      --text-main: #f4f9ff;
-      --text-dim: #9db8d4;
-      --danger: #ff5c77;
-      --line: rgba(255, 255, 255, 0.14);
+      --navy-dark: #07192f;
+      --navy-mid: #0d2e54;
+      --blue-bar: #165696;
+      --blue-bright: #2478cc;
+      --yellow: #ffd000;
+      --yellow-deep: #e0a800;
+      --green-pitch: #1c7c3b;
+      --green-dark: #13592a;
+      --white: #ffffff;
+      --soft: #c9ddf2;
+      --line: rgba(255, 255, 255, 0.2);
     }
 
     * {
@@ -29,208 +29,31 @@
     body {
       min-height: 100vh;
       background:
-        radial-gradient(circle at 80% 15%, rgba(0, 240, 255, 0.16), transparent 42%),
-        radial-gradient(circle at 15% 85%, rgba(138, 255, 128, 0.12), transparent 45%),
-        linear-gradient(160deg, #050f1a 0%, var(--bg-dark) 55%, #081b2e 100%);
-      color: var(--text-main);
-      padding-bottom: 52px;
+        linear-gradient(125deg, rgba(22, 86, 150, 0.45) 0%, rgba(7, 25, 47, 0.96) 55%),
+        repeating-linear-gradient(
+          -45deg,
+          rgba(255, 208, 0, 0.05) 0px,
+          rgba(255, 208, 0, 0.05) 18px,
+          transparent 18px,
+          transparent 36px
+        ),
+        var(--navy-dark);
+      color: var(--white);
+      padding-bottom: 44px;
     }
 
-    /* KIRISH EKRANI (GARETH BALE 2019 USLUBI) */
-    .splash-wrap {
-      max-width: 1120px;
-      margin: 24px auto;
-      padding: 0 16px;
-    }
-
-    .bale-hero {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 22px;
-      background: linear-gradient(125deg, rgba(13, 37, 63, 0.96) 0%, rgba(7, 22, 38, 0.98) 65%);
-      border: 1px solid rgba(0, 240, 255, 0.28);
-      border-radius: 22px;
-      padding: 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
-      overflow: hidden;
-    }
-
-    @media (max-width: 820px) {
-      .bale-hero {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .season-tag {
-      display: inline-block;
-      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-lime));
-      color: #041320;
-      font-weight: 900;
-      font-size: 12px;
-      letter-spacing: 1px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-
-    .hero-title {
-      font-size: clamp(28px, 4.5vw, 44px);
-      font-weight: 900;
-      line-height: 1.08;
-      margin-bottom: 10px;
-      text-transform: uppercase;
-    }
-
-    .hero-title span {
-      color: var(--neon-cyan);
-    }
-
-    .hero-desc {
-      color: var(--text-dim);
-      font-size: 14px;
-      line-height: 1.55;
-      margin-bottom: 18px;
-    }
-
-    .bale-showcase {
-      position: relative;
-      border-radius: 18px;
-      overflow: hidden;
-      min-height: 310px;
-      background: linear-gradient(180deg, #163f6a 0%, #091a2c 100%);
-      border: 1px solid var(--line);
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-    }
-
-    .bale-showcase img {
-      width: 100%;
-      height: 100%;
-      min-height: 310px;
-      object-fit: cover;
-      object-position: top center;
-      display: block;
-    }
-
-    .bale-fallback {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      text-align: center;
-      background: linear-gradient(150deg, #113459, #071626);
-    }
-
-    .bale-caption {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      background: linear-gradient(180deg, transparent 0%, rgba(4, 13, 23, 0.92) 40%, rgba(4, 13, 23, 0.98) 100%);
-      padding: 28px 16px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 10px;
-    }
-
-    .bale-name {
-      font-size: 20px;
-      font-weight: 900;
-      letter-spacing: 0.5px;
-    }
-
-    .bale-ovr {
-      background: var(--gold);
-      color: #1c1300;
-      font-weight: 900;
-      font-size: 16px;
-      padding: 6px 12px;
-      border-radius: 10px;
-    }
-
-    label {
-      display: block;
-      font-size: 12px;
-      color: var(--text-dim);
-      margin-top: 10px;
-      margin-bottom: 5px;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-    }
-
-    input, select {
-      width: 100%;
-      padding: 11px 13px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: #06121f;
-      color: var(--text-main);
-      font-size: 14px;
-    }
-
-    button {
-      cursor: pointer;
-      border: none;
-      border-radius: 10px;
+    /* YUQORI DLS USLUBIDAGI PANEL */
+    .top-strip {
+      background: linear-gradient(90deg, var(--blue-bar), var(--navy-mid));
+      border-bottom: 2px solid var(--yellow);
       padding: 10px 14px;
-      font-weight: 800;
-      font-size: 13px;
-      transition: transform 0.12s ease, opacity 0.15s ease;
-    }
-
-    button:active {
-      transform: scale(0.97);
-    }
-
-    button:disabled {
-      opacity: 0.48;
-      cursor: not-allowed;
-    }
-
-    .btn-enter {
-      width: 100%;
-      margin-top: 16px;
-      padding: 13px 16px;
-      font-size: 15px;
-      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-lime));
-      color: #041320;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-    }
-
-    .btn-cyan {
-      background: var(--neon-cyan);
-      color: #041320;
-    }
-
-    .btn-gold {
-      background: var(--gold);
-      color: #1e1400;
-    }
-
-    .btn-ghost {
-      background: var(--card-bg);
-      color: var(--text-main);
-      border: 1px solid var(--line);
-    }
-
-    /* YUQORI PANEL */
-    header {
-      background: rgba(6, 18, 32, 0.92);
-      border-bottom: 1px solid var(--line);
-      padding: 12px 16px;
       position: sticky;
       top: 0;
-      z-index: 20;
-      backdrop-filter: blur(8px);
+      z-index: 30;
     }
 
-    .top-bar {
-      max-width: 1180px;
+    .top-inner {
+      max-width: 1160px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -239,142 +62,317 @@
       gap: 10px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-badge {
-      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-lime));
-      color: #041320;
+    .dls-logo {
+      background: var(--yellow);
+      color: var(--navy-dark);
       font-weight: 900;
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-size: 12px;
+      font-size: 13px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
     }
 
-    .stats-bar {
+    .hud-pills {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       align-items: center;
     }
 
-    .pill {
-      background: var(--card-bg);
+    .hud-box {
+      background: rgba(5, 18, 34, 0.72);
       border: 1px solid var(--line);
-      padding: 6px 11px;
-      border-radius: 999px;
+      padding: 5px 11px;
+      border-radius: 6px;
       font-size: 12px;
-      display: flex;
-      align-items: center;
-      gap: 5px;
+      font-weight: 700;
     }
 
-    .pill strong {
-      color: var(--gold);
+    .hud-box span {
+      color: var(--yellow);
+      font-weight: 900;
     }
 
-    .container {
-      max-width: 1180px;
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 7px;
+      padding: 9px 14px;
+      font-weight: 800;
+      font-size: 13px;
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-yellow {
+      background: linear-gradient(180deg, var(--yellow), var(--yellow-deep));
+      color: var(--navy-dark);
+      text-transform: uppercase;
+    }
+
+    .btn-blue {
+      background: linear-gradient(180deg, var(--blue-bright), var(--blue-bar));
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-dark {
+      background: rgba(6, 20, 38, 0.85);
+      color: var(--white);
+      border: 1px solid var(--line);
+    }
+
+    /* KIRISH EKRANI — GARETH BALE 2019 */
+    .wrap {
+      max-width: 1160px;
       margin: 18px auto;
-      padding: 0 16px;
+      padding: 0 14px;
     }
 
-    .tabs {
+    .intro-card {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 18px;
+      background: linear-gradient(135deg, rgba(16, 54, 94, 0.96), rgba(7, 23, 43, 0.98));
+      border: 2px solid var(--yellow);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+    }
+
+    @media (max-width: 820px) {
+      .intro-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .banner-tag {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--navy-dark);
+      font-weight: 900;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .intro-title {
+      font-size: clamp(26px, 4.5vw, 40px);
+      font-weight: 900;
+      line-height: 1.06;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .intro-title em {
+      font-style: normal;
+      color: var(--yellow);
+      display: block;
+    }
+
+    .intro-text {
+      color: var(--soft);
+      font-size: 13px;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .mode-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .mode-tile {
+      background: var(--blue-bar);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 8px;
+      padding: 9px 8px;
+      text-align: center;
+    }
+
+    .mode-tile strong {
+      display: block;
+      font-size: 12px;
+      color: var(--yellow);
+      text-transform: uppercase;
+    }
+
+    .mode-tile small {
+      font-size: 11px;
+      color: var(--white);
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--soft);
+      margin-top: 9px;
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: #051324;
+      color: var(--white);
+      font-size: 14px;
+    }
+
+    .bale-poster {
+      position: relative;
+      border-radius: 12px;
+      min-height: 320px;
+      background:
+        linear-gradient(135deg, var(--yellow) 0%, var(--yellow) 16%, var(--blue-bright) 16%, var(--navy-mid) 100%);
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .bale-poster img {
+      width: 100%;
+      height: 100%;
+      min-height: 320px;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .bale-backup {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 18px;
+      background: linear-gradient(145deg, #1b65b0, #081e38);
+    }
+
+    .bale-footer {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 24px 14px 12px;
+      background: linear-gradient(180deg, transparent 0%, rgba(4, 15, 29, 0.92) 45%, rgba(4, 15, 29, 0.98) 100%);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    /* ASOSIY MENYU TUGMALARI */
+    .menu-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .menu-btn {
+      background: var(--blue-bar);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      text-transform: uppercase;
+      font-size: 12px;
+      padding: 10px 14px;
+    }
+
+    .menu-btn.active {
+      background: var(--yellow);
+      color: var(--navy-dark);
+      border-color: var(--yellow);
+    }
+
+    .section-box {
+      background: rgba(11, 37, 68, 0.94);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
       margin-bottom: 16px;
     }
 
-    .tab-btn {
-      background: var(--card-bg);
-      color: var(--text-dim);
-      border: 1px solid var(--line);
-      padding: 10px 15px;
-      border-radius: 10px;
-      text-transform: uppercase;
-      font-size: 12px;
-      letter-spacing: 0.4px;
+    /* YASHIL MAYDONDA TARKIB DIZILISHI */
+    .formation-pitch {
+      background:
+        repeating-linear-gradient(
+          90deg,
+          var(--green-pitch) 0px,
+          var(--green-pitch) 56px,
+          var(--green-dark) 56px,
+          var(--green-dark) 112px
+        );
+      border: 3px solid rgba(255, 255, 255, 0.85);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 12px;
     }
 
-    .tab-btn.active {
-      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-lime));
-      color: #041320;
-      border-color: transparent;
+    .pitch-lines {
+      border: 2px solid rgba(255, 255, 255, 0.55);
+      border-radius: 8px;
+      padding: 12px;
     }
 
-    .panel {
-      background: rgba(13, 36, 61, 0.92);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 18px;
-    }
-
-    .filter-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 12px 0 16px;
-    }
-
-    .chip-btn {
-      background: #08192b;
-      color: var(--text-dim);
-      border: 1px solid var(--line);
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-    }
-
-    .chip-btn.active {
-      background: var(--neon-cyan);
-      color: #041320;
-      border-color: transparent;
-    }
-
-    .grid-players {
+    .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
     }
 
-    .player-card {
-      background: var(--card-bg);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 13px;
+    /* DLS 19 USLUBIDAGI FUTBOLCHI KARTOCHKASI */
+    .dls-card {
+      background: linear-gradient(180deg, #16497d 0%, #0b2645 100%);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 10px;
+      padding: 10px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 11px;
+      gap: 9px;
     }
 
-    .player-top {
+    .dls-card-top {
       display: flex;
-      gap: 11px;
+      gap: 10px;
       align-items: center;
     }
 
-    .portrait {
-      width: 66px;
-      height: 66px;
-      border-radius: 12px;
+    .face-box {
+      width: 62px;
+      height: 62px;
+      border-radius: 8px;
       overflow: hidden;
-      border: 1px solid var(--line);
-      background: #071626;
+      border: 2px solid var(--yellow);
+      background: #07192f;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 900;
-      color: var(--neon-cyan);
+      color: var(--yellow);
       flex-shrink: 0;
     }
 
-    .portrait img {
+    .face-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -382,114 +380,140 @@
       display: block;
     }
 
-    .ovr-badge {
-      background: #06121f;
-      color: var(--neon-lime);
+    .rating-pill {
+      background: var(--yellow);
+      color: var(--navy-dark);
       font-weight: 900;
-      padding: 3px 8px;
-      border-radius: 7px;
       font-size: 12px;
+      padding: 2px 7px;
+      border-radius: 4px;
       display: inline-block;
-      margin-bottom: 3px;
     }
 
-    .pos-text {
+    .pos-tag {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--yellow);
+      margin-left: 4px;
+    }
+
+    .stats-mini {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background: rgba(4, 15, 29, 0.72);
+      border-radius: 6px;
+      padding: 6px;
+      font-size: 11px;
+      text-align: center;
+    }
+
+    .stats-mini b {
+      color: var(--yellow);
+      display: block;
       font-size: 12px;
-      color: var(--gold);
+    }
+
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .chip {
+      background: #071b33;
+      color: var(--soft);
+      border: 1px solid var(--line);
+      padding: 6px 11px;
+      border-radius: 6px;
+      font-size: 12px;
       font-weight: 800;
     }
 
-    .sub-text {
-      font-size: 12px;
-      color: var(--text-dim);
+    .chip.active {
+      background: var(--yellow);
+      color: var(--navy-dark);
+      border-color: var(--yellow);
     }
 
-    .stadium-box {
-      background: linear-gradient(180deg, #0d2e1f 0%, #144730 100%);
-      border: 1px solid rgba(138, 255, 128, 0.28);
-      border-radius: 14px;
-      padding: 20px;
+    /* STADION */
+    .stadium-card {
+      background: linear-gradient(180deg, #176934 0%, #0d3d1e 100%);
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-radius: 12px;
+      padding: 18px;
       text-align: center;
+      margin-top: 12px;
     }
 
-    .stadium-pitch {
-      max-width: 540px;
-      margin: 14px auto;
-      padding: 26px 14px;
-      border: 2px solid rgba(255, 255, 255, 0.65);
-      border-radius: 10px;
-      background: repeating-linear-gradient(
-        90deg,
-        rgba(255, 255, 255, 0.05) 0px,
-        rgba(255, 255, 255, 0.05) 42px,
-        transparent 42px,
-        transparent 84px
-      );
-    }
-
-    .match-area {
-      background: #06121f;
+    /* TURNIR VA JONLI MAYDON */
+    .match-shell {
+      background: #051324;
       border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 16px;
-      margin-top: 14px;
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 12px;
     }
 
-    .scoreboard {
+    .score-banner {
       display: flex;
       justify-content: space-around;
       align-items: center;
-      text-align: center;
+      background: linear-gradient(90deg, var(--blue-bar), var(--navy-mid), var(--blue-bar));
+      border: 1px solid var(--yellow);
+      border-radius: 8px;
+      padding: 10px;
       margin-bottom: 12px;
+      text-align: center;
     }
 
-    .score-val {
-      font-size: 32px;
+    .score-digits {
+      font-size: 28px;
       font-weight: 900;
-      color: var(--neon-cyan);
+      color: var(--yellow);
     }
 
-    canvas#pitch {
+    canvas#gameCanvas {
       width: 100%;
       max-width: 940px;
       height: auto;
       display: block;
       margin: 0 auto 12px;
-      border-radius: 12px;
-      border: 2px solid rgba(255, 255, 255, 0.25);
-      background: #146336;
+      border-radius: 10px;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      background: #177036;
       touch-action: none;
     }
 
-    .pad-row {
+    .pad-bar {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       gap: 10px;
-      align-items: center;
       margin-bottom: 12px;
     }
 
-    .pad-group {
+    .pad-btns {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
+      gap: 6px;
     }
 
-    .log-box {
-      max-height: 170px;
+    .feed-list {
+      max-height: 165px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
       gap: 6px;
-      font-size: 13px;
+      font-size: 12px;
     }
 
-    .log-line {
-      background: var(--card-bg);
-      padding: 8px 12px;
-      border-radius: 8px;
-      border-left: 3px solid var(--neon-cyan);
+    .feed-row {
+      background: var(--navy-mid);
+      padding: 7px 11px;
+      border-radius: 6px;
+      border-left: 3px solid var(--yellow);
     }
 
     .hidden {
@@ -498,612 +522,623 @@
 
     .toast {
       position: fixed;
-      bottom: 18px;
-      right: 18px;
-      background: var(--card-hover);
-      border: 1px solid var(--neon-cyan);
-      color: var(--text-main);
-      padding: 12px 16px;
-      border-radius: 12px;
+      bottom: 16px;
+      right: 16px;
+      background: var(--navy-mid);
+      border: 2px solid var(--yellow);
+      color: var(--white);
+      padding: 11px 15px;
+      border-radius: 8px;
       font-size: 13px;
+      font-weight: 700;
       z-index: 60;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
     }
   </style>
 </head>
 <body>
   <!-- YUQORI PANEL -->
-  <header>
-    <div class="top-bar">
-      <div class="brand">
-        <span class="brand-badge">DLS 19 EDITION</span>
+  <header class="top-strip">
+    <div class="top-inner">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span class="dls-logo">DLS 19</span>
         <div>
-          <div id="hdrClub" style="font-weight:800;font-size:14px;">Kirish ekrani — Gareth Bale</div>
-          <div id="hdrManager" style="font-size:12px;color:var(--text-dim);">Klub yaratilmagan</div>
+          <div id="topClub" style="font-weight:900;font-size:14px;">Dream League Soccer 2019</div>
+          <div id="topManager" style="font-size:11px;color:var(--soft);">Akkaunt yaratilmagan</div>
         </div>
       </div>
-      <div class="stats-bar">
-        <div class="pill">Tanga: <strong id="stCoins">0</strong></div>
-        <div class="pill">Reyting: <strong id="stOvr">0</strong></div>
-        <div class="pill">Stadion: <strong id="stStadium">1-lv</strong></div>
-        <div class="pill">Kubok: <strong id="stTrophies">0</strong></div>
-        <button class="btn-ghost hidden" id="resetAccBtn" onclick="resetAccount()">Akkauntni tozalash</button>
+
+      <div class="hud-pills">
+        <div class="hud-box">Tanga: <span id="hudCoins">0</span></div>
+        <div class="hud-box">Reyting: <span id="hudOvr">0</span></div>
+        <div class="hud-box">Stadion: <span id="hudStad">1-lv</span></div>
+        <div class="hud-box">Kubok: <span id="hudCup">0</span></div>
+        <button class="btn-dark hidden" id="resetBtn" onclick="resetSave()">Akkauntni tiklash</button>
       </div>
     </div>
   </header>
 
-  <!-- 1. KIRISH EKRANI (DLS 19 GARETH BALE USLUBI) -->
-  <section class="splash-wrap" id="splashScreen">
-    <div class="bale-hero">
+  <!-- 1. KIRISH EKRANI (GARETH BALE MUQOVASI) -->
+  <section class="wrap" id="introScreen">
+    <div class="intro-card">
       <div>
-        <div class="season-tag">DREAM LEAGUE 2019 • CLASSIC INTRO</div>
-        <h1 class="hero-title">GARETH <span>BALE</span> &amp; 2019 STARS</h1>
-        <p class="hero-desc">
-          2019-yilgi klassik futbol muhitiga qayt. Gareth Bale boshchiligidagi o‘sha davr yulduzlarini
-          yig‘, reytingini oshir, stadion qur va turnirlarda maydonga tush.
+        <span class="banner-tag">Dream League Soccer 2019</span>
+        <h1 class="intro-title">GARETH BALE <em>2019 EDITION</em></h1>
+        <p class="intro-text">
+          O‘sha davr futbol muhitiga qayt. Klub akkauntingni och, 2019-yil yulduzlarini
+          yig‘ va kuchaytir, stadion qur hamda turnirlarda g‘olib chiq.
         </p>
 
-        <label for="inManager">Menejer isming (Akkaunt)</label>
-        <input id="inManager" type="text" placeholder="Masalan: Azizbek" maxlength="24" />
+        <div class="mode-strip">
+          <div class="mode-tile">
+            <strong>Karyera</strong>
+            <small>Klub va tarkib</small>
+          </div>
+          <div class="mode-tile">
+            <strong>Transfer</strong>
+            <small>2019 yulduzlari</small>
+          </div>
+          <div class="mode-tile">
+            <strong>Turnirlar</strong>
+            <small>Kubok bahslari</small>
+          </div>
+        </div>
 
-        <label for="inClub">Klub nomi</label>
-        <input id="inClub" type="text" placeholder="Masalan: Madrid Galacticos 19" maxlength="28" />
+        <label for="inpManager">Menejer isming</label>
+        <input id="inpManager" type="text" placeholder="Masalan: Azizbek" maxlength="24" />
 
-        <label for="inTactic">Taktik uslub</label>
-        <select id="inTactic">
-          <option value="Hujumkor 4-3-3">Hujumkor 4-3-3</option>
-          <option value="Klassik 4-4-2">Klassik 4-4-2</option>
-          <option value="Qarshi hujum 5-3-2">Qarshi hujum 5-3-2</option>
+        <label for="inpClub">Klub nomi</label>
+        <input id="inpClub" type="text" placeholder="Masalan: Real Galacticos 19" maxlength="28" />
+
+        <label for="inpFormation">Taktik sxema</label>
+        <select id="inpFormation">
+          <option value="4-3-3 Hujumkor">4-3-3 Hujumkor</option>
+          <option value="4-4-2 Klassik">4-4-2 Klassik</option>
+          <option value="5-3-2 Qarshi hujum">5-3-2 Qarshi hujum</option>
         </select>
 
-        <button class="btn-enter" onclick="enterGame()">O‘yinga kirish</button>
+        <button class="btn-yellow" style="width:100%;margin-top:14px;padding:12px;font-size:14px;" onclick="startCareer()">
+          O‘yinga kirish
+        </button>
       </div>
 
-      <div class="bale-showcase">
+      <div class="bale-poster">
         <img
-          id="baleHeroImg"
+          id="baleCoverImg"
           src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Gareth_Bale_2018.jpg/440px-Gareth_Bale_2018.jpg"
           alt="Gareth Bale 2019"
-          onerror="handleBaleImgError(this)"
+          onerror="onBaleImgFail(this)"
         />
-        <div class="bale-fallback hidden" id="baleFallbackBox">
-          <div style="font-size:42px;font-weight:900;color:var(--neon-cyan);">GB 11</div>
-          <div style="font-size:18px;font-weight:800;margin-top:6px;">GARETH BALE</div>
-          <div class="sub-text" style="margin-top:4px;">2019 Classic Cover Star</div>
+        <div class="bale-backup hidden" id="baleBackup">
+          <div style="font-size:40px;font-weight:900;color:var(--yellow);">GB 11</div>
+          <div style="font-size:18px;font-weight:900;margin-top:6px;">GARETH BALE</div>
+          <div style="font-size:12px;color:var(--soft);margin-top:4px;">2019 Classic Cover</div>
         </div>
-        <div class="bale-caption">
+        <div class="bale-footer">
           <div>
-            <div class="sub-text">COVER STAR • RW / LW</div>
-            <div class="bale-name">GARETH BALE</div>
+            <div style="font-size:11px;color:var(--yellow);font-weight:800;">2019 COVER STAR • RW</div>
+            <div style="font-size:19px;font-weight:900;">GARETH BALE</div>
           </div>
-          <div class="bale-ovr">OVR 89</div>
+          <div class="rating-pill" style="font-size:15px;padding:5px 10px;">89</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 2. ASOSIY O'YIN MENYULARI -->
-  <main class="container hidden" id="mainGame">
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="squad" onclick="openTab('squad')">Tarkib &amp; Kuchaytirish</button>
-      <button class="tab-btn" data-tab="market" onclick="openTab('market')">2019 Yulduzlar Bozori</button>
-      <button class="tab-btn" data-tab="stadium" onclick="openTab('stadium')">Stadion Qurilishi</button>
-      <button class="tab-btn" data-tab="tournament" onclick="openTab('tournament')">Turnir &amp; Jonli O‘yin</button>
-    </div>
+  <!-- 2. ASOSIY O'YIN EKRANLARI -->
+  <main class="wrap hidden" id="gameMain">
+    <nav class="menu-bar">
+      <button class="menu-btn active" data-tab="squad" onclick="switchTab('squad')">Tarkib &amp; Kuchaytirish</button>
+      <button class="menu-btn" data-tab="transfers" onclick="switchTab('transfers')">Transferlar</button>
+      <button class="menu-btn" data-tab="stadium" onclick="switchTab('stadium')">Stadion</button>
+      <button class="menu-btn" data-tab="match" onclick="switchTab('match')">Turnir &amp; O‘yin</button>
+    </nav>
 
     <!-- TARKIB -->
-    <section id="tab-squad" class="panel">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+    <section id="tab-squad" class="section-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
         <div>
-          <h2>Mening tarkibim</h2>
-          <p class="sub-text">Gareth Bale boshchiligidagi futbolchilarni kuchaytirib, jamoa reytingini ko‘tar.</p>
+          <h2 style="font-size:18px;text-transform:uppercase;">Mening tarkibim</h2>
+          <p style="font-size:12px;color:var(--soft);">Futbolchilarni kuchaytirib, jamoa reytingini oshir.</p>
         </div>
-        <div class="pill">Tarkibda: <strong id="squadTotal">0</strong> o‘yinchi</div>
+        <div class="hud-box">Futbolchilar: <span id="squadCount">0</span></div>
       </div>
-      <div class="grid-players" style="margin-top:14px;" id="squadList"></div>
+
+      <div class="formation-pitch">
+        <div class="pitch-lines">
+          <div style="font-size:12px;font-weight:800;text-transform:uppercase;margin-bottom:6px;">
+            Sxema: <span id="formationLabel" style="color:var(--yellow);">4-3-3</span>
+          </div>
+          <div class="cards-grid" id="squadCards"></div>
+        </div>
+      </div>
     </section>
 
-    <!-- 2019 BOZORI (KENGAYTIRILGAN RO'YXAT) -->
-    <section id="tab-market" class="panel hidden">
-      <h2>2019-yilgi futbolchilar bozori</h2>
-      <p class="sub-text">O‘sha davrning mashhur futbolchilaridan jamoangga transfer qil.</p>
+    <!-- TRANSFERLAR -->
+    <section id="tab-transfers" class="section-box hidden">
+      <h2 style="font-size:18px;text-transform:uppercase;">2019 Transfer Bozori</h2>
+      <p style="font-size:12px;color:var(--soft);">O‘sha davr yulduzlarini sotib olib, klubingni kuchaytir.</p>
 
-      <div class="filter-row" id="posFilters">
-        <button class="chip-btn active" data-pos="ALL" onclick="setPosFilter('ALL')">Hammasi</button>
-        <button class="chip-btn" data-pos="FWD" onclick="setPosFilter('FWD')">Hujumchilar</button>
-        <button class="chip-btn" data-pos="MID" onclick="setPosFilter('MID')">Yarim himoya</button>
-        <button class="chip-btn" data-pos="DEF" onclick="setPosFilter('DEF')">Himoya &amp; GK</button>
+      <div class="filter-chips" id="filterChips">
+        <button class="chip active" data-grp="ALL" onclick="filterMarket('ALL')">Hammasi</button>
+        <button class="chip" data-grp="FWD" onclick="filterMarket('FWD')">Hujum (FWD)</button>
+        <button class="chip" data-grp="MID" onclick="filterMarket('MID')">Markaz (MID)</button>
+        <button class="chip" data-grp="DEF" onclick="filterMarket('DEF')">Himoya &amp; GK</button>
       </div>
 
-      <div class="grid-players" id="marketList"></div>
+      <div class="cards-grid" id="marketCards"></div>
     </section>
 
     <!-- STADION -->
-    <section id="tab-stadium" class="panel hidden">
-      <h2>Stadion qurilishi va infratuzilma</h2>
-      <p class="sub-text" style="margin-bottom:14px;">
-        Stadionni kengaytir — tomoshabinlar sig‘imi va har o‘yindan keladigan tanga mukofoti oshadi.
-      </p>
-      <div class="stadium-box">
-        <div id="stadTitle" style="font-size:21px;font-weight:900;">1-darajali Stadion</div>
-        <div class="stadium-pitch">
-          <div style="font-weight:800;letter-spacing:1.2px;">DLS 19 STADIUM ARENA</div>
-          <div class="sub-text" id="stadInfo">Sig‘im: 18,000 • O‘yin bonusi: +140 tanga</div>
+    <section id="tab-stadium" class="section-box hidden">
+      <h2 style="font-size:18px;text-transform:uppercase;">Stadion Qurilishi</h2>
+      <p style="font-size:12px;color:var(--soft);">Stadionni yangila — tomoshabinlar sig‘imi va har o‘yindan tushadigan tanga ko‘payadi.</p>
+
+      <div class="stadium-card">
+        <div id="stadName" style="font-size:20px;font-weight:900;">1-darajali Stadion</div>
+        <div id="stadDesc" style="font-size:13px;color:var(--soft);margin:8px 0 14px;">
+          Sig‘im: 18,000 • O‘yin bonusi: +150 tanga
         </div>
-        <button class="btn-gold" id="stadUpgradeBtn" onclick="upgradeStadium()">Stadionni qurish</button>
+        <button class="btn-yellow" id="stadBtn" onclick="buildStadium()">Stadionni qurish</button>
       </div>
     </section>
 
     <!-- TURNIR VA JONLI MAYDON -->
-    <section id="tab-tournament" class="panel hidden">
-      <h2>2019 Cup Turniri — Jonli Maydon</h2>
-      <p class="sub-text" style="margin-bottom:12px;">
-        Chorak final → Yarim final → Final. WASD / Strelochka + Space (Zarba) + E (Pas) + Shift (Sprint) yoki ekrandagi tugmalar bilan boshqar.
+    <section id="tab-match" class="section-box hidden">
+      <h2 style="font-size:18px;text-transform:uppercase;">2019 Kubok Turniri</h2>
+      <p style="font-size:12px;color:var(--soft);margin-bottom:10px;">
+        Chorak final → Yarim final → Final. Klaviatura (WASD / Strelochka + Space/E/Shift) yoki ekrandagi tugmalar bilan boshqar.
       </p>
 
-      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-        <button class="btn-cyan" onclick="startTournament()">Yangi turnir boshlash</button>
-        <button class="btn-gold" id="playMatchBtn" onclick="startMatch()" disabled>O‘yinni boshlash (60s)</button>
-        <div class="pill">Bosqich: <strong id="tourStage">Boshlanmagan</strong></div>
-        <div class="pill">Vaqt: <strong id="matchClock">60s</strong></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <button class="btn-blue" onclick="initCup()">Turnirni boshlash</button>
+        <button class="btn-yellow" id="kickoffBtn" onclick="startMatch()" disabled>Maydonga chiqish (60s)</button>
+        <div class="hud-box">Bosqich: <span id="cupStage">Boshlanmagan</span></div>
+        <div class="hud-box">Vaqt: <span id="matchTimer">60s</span></div>
       </div>
 
-      <div class="match-area">
-        <div class="scoreboard">
+      <div class="match-shell">
+        <div class="score-banner">
           <div>
-            <div id="homeTeamName" style="font-weight:800;">Mening klubim</div>
-            <div class="sub-text" id="homeTeamOvr">OVR --</div>
+            <div id="homeClubTitle" style="font-weight:900;font-size:14px;">Mening klubim</div>
+            <div id="homeClubOvr" style="font-size:11px;color:var(--soft);">OVR --</div>
           </div>
-          <div class="score-val">
-            <span id="scoreHome">0</span> : <span id="scoreAway">0</span>
+          <div class="score-digits">
+            <span id="gHome">0</span> : <span id="gAway">0</span>
           </div>
           <div>
-            <div id="awayTeamName" style="font-weight:800;">Raqib klub</div>
-            <div class="sub-text" id="awayTeamOvr">OVR --</div>
+            <div id="awayClubTitle" style="font-weight:900;font-size:14px;">Raqib klub</div>
+            <div id="awayClubOvr" style="font-size:11px;color:var(--soft);">OVR --</div>
           </div>
         </div>
 
-        <canvas id="pitch" width="920" height="500"></canvas>
+        <canvas id="gameCanvas" width="920" height="490"></canvas>
 
-        <div class="pad-row">
-          <div class="pad-group">
-            <button class="btn-ghost" onmousedown="setMove('up',true)" onmouseup="setMove('up',false)" ontouchstart="setMove('up',true)" ontouchend="setMove('up',false)">Yuqori</button>
-            <button class="btn-ghost" onmousedown="setMove('down',true)" onmouseup="setMove('down',false)" ontouchstart="setMove('down',true)" ontouchend="setMove('down',false)">Past</button>
-            <button class="btn-ghost" onmousedown="setMove('left',true)" onmouseup="setMove('left',false)" ontouchstart="setMove('left',true)" ontouchend="setMove('left',false)">Chap</button>
-            <button class="btn-ghost" onmousedown="setMove('right',true)" onmouseup="setMove('right',false)" ontouchstart="setMove('right',true)" ontouchend="setMove('right',false)">O‘ng</button>
+        <div class="pad-bar">
+          <div class="pad-btns">
+            <button class="btn-dark" onmousedown="setKey('up',true)" onmouseup="setKey('up',false)" ontouchstart="setKey('up',true)" ontouchend="setKey('up',false)">Yuqori</button>
+            <button class="btn-dark" onmousedown="setKey('down',true)" onmouseup="setKey('down',false)" ontouchstart="setKey('down',true)" ontouchend="setKey('down',false)">Past</button>
+            <button class="btn-dark" onmousedown="setKey('left',true)" onmouseup="setKey('left',false)" ontouchstart="setKey('left',true)" ontouchend="setKey('left',false)">Chap</button>
+            <button class="btn-dark" onmousedown="setKey('right',true)" onmouseup="setKey('right',false)" ontouchstart="setKey('right',true)" ontouchend="setKey('right',false)">O‘ng</button>
           </div>
-          <div class="pad-group">
-            <button class="btn-cyan" onclick="doPass()">Pas (E)</button>
-            <button class="btn-gold" onclick="doShoot()">Zarba (Space)</button>
-            <button class="btn-ghost" onmousedown="isSprinting=true" onmouseup="isSprinting=false" ontouchstart="isSprinting=true" ontouchend="isSprinting=false">Sprint</button>
+          <div class="pad-btns">
+            <button class="btn-blue" onclick="actionPass()">Pas (E)</button>
+            <button class="btn-yellow" onclick="actionShoot()">Zarba (Space)</button>
+            <button class="btn-dark" onmousedown="sprintOn=true" onmouseup="sprintOn=false" ontouchstart="sprintOn=true" ontouchend="sprintOn=false">Sprint</button>
           </div>
         </div>
 
-        <div class="log-box" id="eventLog">
-          <div class="log-line">Turnirni boshlab, "O‘yinni boshlash" tugmasini bos.</div>
+        <div class="feed-list" id="matchFeed">
+          <div class="feed-row">Turnirni boshlab, "Maydonga chiqish" tugmasini bos.</div>
         </div>
       </div>
     </section>
   </main>
 
-  <div class="toast hidden" id="toastBox"></div>
+  <div class="toast hidden" id="toast"></div>
 
   <script>
-    const SAVE_KEY = "dls19_bale_edition_v1";
+    const STORAGE_KEY = "dls19_uz_save_v1";
 
-    // Boshlang'ich tarkib (Gareth Bale kirish yulduzi bilan birga)
-    const STARTER_SQUAD = [
-      { id: "p_bale", name: "Gareth Bale", pos: "RW", group: "FWD", ovr: 89, nation: "WAL", photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Gareth_Bale_2018.jpg/220px-Gareth_Bale_2018.jpg" },
-      { id: "p_modric", name: "Luka Modric", pos: "CM", group: "MID", ovr: 87, nation: "CRO", photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Luka_Modri%C4%87_at_2018_FIFA_World_Cup_%283%29.jpg/220px-Luka_Modri%C4%87_at_2018_FIFA_World_Cup_%283%29.jpg" },
-      { id: "p_salah", name: "Mohamed Salah", pos: "RW", group: "FWD", ovr: 86, nation: "EGY", photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Mohamed_Salah_2018.jpg/220px-Mohamed_Salah_2018.jpg" },
-      { id: "p_vvd", name: "Virgil van Dijk", pos: "CB", group: "DEF", ovr: 86, nation: "NED", photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Virgil_van_Dijk_2019.jpg/220px-Virgil_van_Dijk_2019.jpg" },
-      { id: "p_oblak", name: "Jan Oblak", pos: "GK", group: "DEF", ovr: 85, nation: "SVN", photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Jan_Oblak_2018.jpg/220px-Jan_Oblak_2018.jpg" }
+    const STARTERS = [
+      { id: "bale", name: "Gareth Bale", pos: "RW", grp: "FWD", ovr: 89, spd: 92, pas: 82, sht: 88, nat: "WAL", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Gareth_Bale_2018.jpg/220px-Gareth_Bale_2018.jpg" },
+      { id: "modric", name: "Luka Modric", pos: "CM", grp: "MID", ovr: 87, spd: 78, pas: 91, sht: 78, nat: "CRO", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Luka_Modri%C4%87_at_2018_FIFA_World_Cup_%283%29.jpg/220px-Luka_Modri%C4%87_at_2018_FIFA_World_Cup_%283%29.jpg" },
+      { id: "salah", name: "Mohamed Salah", pos: "RW", grp: "FWD", ovr: 86, spd: 91, pas: 80, sht: 86, nat: "EGY", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Mohamed_Salah_2018.jpg/220px-Mohamed_Salah_2018.jpg" },
+      { id: "vvd", name: "Virgil van Dijk", pos: "CB", grp: "DEF", ovr: 86, spd: 80, pas: 76, sht: 65, nat: "NED", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Virgil_van_Dijk_2019.jpg/220px-Virgil_van_Dijk_2019.jpg" },
+      { id: "oblak", name: "Jan Oblak", pos: "GK", grp: "DEF", ovr: 85, spd: 65, pas: 72, sht: 55, nat: "SVN", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Jan_Oblak_2018.jpg/220px-Jan_Oblak_2018.jpg" }
     ];
 
-    // 2019-yilgi yulduzlar transfer bozori
-    const TRANSFER_POOL = [
-      { id: "m_messi", name: "Lionel Messi", pos: "RW", group: "FWD", ovr: 92, price: 900, nation: "ARG", photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Lionel-Messi-Argentina-2022-FIFA-World-Cup_%28cropped%29.jpg/220px-Lionel-Messi-Argentina-2022-FIFA-World-Cup_%28cropped%29.jpg" },
-      { id: "m_ronaldo", name: "Cristiano Ronaldo", pos: "ST", group: "FWD", ovr: 91, price: 890, nation: "POR", photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Cristiano_Ronaldo_2018.jpg/220px-Cristiano_Ronaldo_2018.jpg" },
-      { id: "m_neymar", name: "Neymar Jr", pos: "LW", group: "FWD", ovr: 89, price: 780, nation: "BRA", photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Neymar_Jr._with_Brazil_%285%29.jpg/220px-Neymar_Jr._with_Brazil_%285%29.jpg" },
-      { id: "m_mbappe", name: "Kylian Mbappe", pos: "ST", group: "FWD", ovr: 88, price: 760, nation: "FRA", photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Kylian_Mbapp%C3%A9_2019.jpg/220px-Kylian_Mbapp%C3%A9_2019.jpg" },
-      { id: "m_griezmann", name: "Antoine Griezmann", pos: "CF", group: "FWD", ovr: 87, price: 660, nation: "FRA", photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Antoine_Griezmann_2018.jpg/220px-Antoine_Griezmann_2018.jpg" },
-      { id: "m_hazard", name: "Eden Hazard", pos: "LW", group: "FWD", ovr: 88, price: 720, nation: "BEL", photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Eden_Hazard_World_Cup_2018_%283%29.jpg/220px-Eden_Hazard_World_Cup_2018_%283%29.jpg" },
-      { id: "m_kdb", name: "Kevin De Bruyne", pos: "CAM", group: "MID", ovr: 89, price: 750, nation: "BEL", photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Kevin_De_Bruyne_201807091.jpg/220px-Kevin_De_Bruyne_201807091.jpg" },
-      { id: "m_kante", name: "N'Golo Kante", pos: "CDM", group: "MID", ovr: 88, price: 670, nation: "FRA", photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/N%27Golo_Kant%C3%A9_2018.jpg/220px-N%27Golo_Kant%C3%A9_2018.jpg" },
-      { id: "m_pogba", name: "Paul Pogba", pos: "CM", group: "MID", ovr: 86, price: 580, nation: "FRA", photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Paul_Pogba_2018.jpg/220px-Paul_Pogba_2018.jpg" },
-      { id: "m_kroos", name: "Toni Kroos", pos: "CM", group: "MID", ovr: 87, price: 630, nation: "GER", photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Toni_Kroos_2018.jpg/220px-Toni_Kroos_2018.jpg" },
-      { id: "m_ramos", name: "Sergio Ramos", pos: "CB", group: "DEF", ovr: 88, price: 650, nation: "ESP", photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Sergio_Ramos_2017.jpg/220px-Sergio_Ramos_2017.jpg" },
-      { id: "m_marcelo", name: "Marcelo", pos: "LB", group: "DEF", ovr: 86, price: 570, nation: "BRA", photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Marcelo_2018.jpg/220px-Marcelo_2018.jpg" },
-      { id: "m_alisson", name: "Alisson Becker", pos: "GK", group: "DEF", ovr: 87, price: 610, nation: "BRA", photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Alisson_Becker_2019.jpg/220px-Alisson_Becker_2019.jpg" }
+    const MARKET = [
+      { id: "messi", name: "Lionel Messi", pos: "RW", grp: "FWD", ovr: 92, price: 900, spd: 89, pas: 92, sht: 93, nat: "ARG", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Lionel-Messi-Argentina-2022-FIFA-World-Cup_%28cropped%29.jpg/220px-Lionel-Messi-Argentina-2022-FIFA-World-Cup_%28cropped%29.jpg" },
+      { id: "ronaldo", name: "Cristiano Ronaldo", pos: "ST", grp: "FWD", ovr: 91, price: 890, spd: 90, pas: 81, sht: 93, nat: "POR", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Cristiano_Ronaldo_2018.jpg/220px-Cristiano_Ronaldo_2018.jpg" },
+      { id: "neymar", name: "Neymar Jr", pos: "LW", grp: "FWD", ovr: 89, price: 780, spd: 91, pas: 87, sht: 85, nat: "BRA", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Neymar_Jr._with_Brazil_%285%29.jpg/220px-Neymar_Jr._with_Brazil_%285%29.jpg" },
+      { id: "mbappe", name: "Kylian Mbappe", pos: "ST", grp: "FWD", ovr: 88, price: 760, spd: 95, pas: 79, sht: 86, nat: "FRA", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Kylian_Mbapp%C3%A9_2019.jpg/220px-Kylian_Mbapp%C3%A9_2019.jpg" },
+      { id: "griezmann", name: "Antoine Griezmann", pos: "CF", grp: "FWD", ovr: 87, price: 660, spd: 84, pas: 84, sht: 86, nat: "FRA", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Antoine_Griezmann_2018.jpg/220px-Antoine_Griezmann_2018.jpg" },
+      { id: "hazard", name: "Eden Hazard", pos: "LW", grp: "FWD", ovr: 88, price: 720, spd: 90, pas: 86, sht: 84, nat: "BEL", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Eden_Hazard_World_Cup_2018_%283%29.jpg/220px-Eden_Hazard_World_Cup_2018_%283%29.jpg" },
+      { id: "kdb", name: "Kevin De Bruyne", pos: "CAM", grp: "MID", ovr: 89, price: 750, spd: 78, pas: 93, sht: 87, nat: "BEL", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Kevin_De_Bruyne_201807091.jpg/220px-Kevin_De_Bruyne_201807091.jpg" },
+      { id: "kante", name: "N'Golo Kante", pos: "CDM", grp: "MID", ovr: 88, price: 670, spd: 86, pas: 82, sht: 72, nat: "FRA", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/N%27Golo_Kant%C3%A9_2018.jpg/220px-N%27Golo_Kant%C3%A9_2018.jpg" },
+      { id: "pogba", name: "Paul Pogba", pos: "CM", grp: "MID", ovr: 86, price: 580, spd: 79, pas: 86, sht: 83, nat: "FRA", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Paul_Pogba_2018.jpg/220px-Paul_Pogba_2018.jpg" },
+      { id: "kroos", name: "Toni Kroos", pos: "CM", grp: "MID", ovr: 87, price: 630, spd: 70, pas: 91, sht: 82, nat: "GER", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Toni_Kroos_2018.jpg/220px-Toni_Kroos_2018.jpg" },
+      { id: "ramos", name: "Sergio Ramos", pos: "CB", grp: "DEF", ovr: 88, price: 650, spd: 79, pas: 77, sht: 74, nat: "ESP", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Sergio_Ramos_2017.jpg/220px-Sergio_Ramos_2017.jpg" },
+      { id: "marcelo", name: "Marcelo", pos: "LB", grp: "DEF", ovr: 86, spd: 84, pas: 85, sht: 77, nat: "BRA", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Marcelo_2018.jpg/220px-Marcelo_2018.jpg" },
+      { id: "alisson", name: "Alisson Becker", pos: "GK", grp: "DEF", ovr: 87, price: 610, spd: 66, pas: 75, sht: 56, nat: "BRA", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Alisson_Becker_2019.jpg/220px-Alisson_Becker_2019.jpg" }
     ];
 
-    const TOURNAMENT_STAGES = [
-      { stage: "Chorak final", rival: "London Blues 2019", ovr: 80, prize: 260 },
-      { stage: "Yarim final", rival: "Turin Juve 2019", ovr: 84, prize: 380 },
-      { stage: "Final", rival: "Catalan XI 2019", ovr: 88, prize: 650 }
+    const CUP_STAGES = [
+      { stage: "Chorak final", rival: "London Blues 19", ovr: 80, prize: 260 },
+      { stage: "Yarim final", rival: "Turin Juve 19", ovr: 84, prize: 380 },
+      { stage: "Final", rival: "Catalan XI 19", ovr: 88, prize: 650 }
     ];
 
-    let gameData = null;
-    let activeFilter = "ALL";
+    let save = null;
+    let grpFilter = "ALL";
 
-    function handleBaleImgError(imgEl) {
-      imgEl.style.display = "none";
-      document.getElementById("baleFallbackBox").classList.remove("hidden");
+    function onBaleImgFail(img) {
+      img.style.display = "none";
+      document.getElementById("baleBackup").classList.remove("hidden");
     }
 
-    function showToast(text) {
-      const box = document.getElementById("toastBox");
-      box.textContent = text;
-      box.classList.remove("hidden");
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => box.classList.add("hidden"), 2500);
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window._tTimer);
+      window._tTimer = setTimeout(() => el.classList.add("hidden"), 2400);
     }
 
-    function makeFreshSave(manager, club, tactic) {
+    function makeSave(manager, club, formation) {
       return {
         manager,
         club,
-        tactic,
+        formation,
         coins: 800,
-        stadiumLevel: 1,
-        trophies: 0,
-        squad: STARTER_SQUAD.map(p => ({ ...p })),
-        tour: { active: false, step: 0, finished: false }
+        stadium: 1,
+        cups: 0,
+        squad: STARTERS.map(p => ({ ...p })),
+        cup: { active: false, idx: 0, done: false }
       };
     }
 
-    function saveGame() {
-      if (!gameData) return;
-      localStorage.setItem(SAVE_KEY, JSON.stringify(gameData));
-      renderUI();
+    function persist() {
+      if (!save) return;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(save));
+      render();
     }
 
-    function loadGame() {
-      const raw = localStorage.getItem(SAVE_KEY);
+    function restore() {
+      const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return;
-      try {
-        gameData = JSON.parse(raw);
-      } catch {
-        gameData = null;
-      }
+      try { save = JSON.parse(raw); } catch { save = null; }
     }
 
-    function enterGame() {
-      const manager = document.getElementById("inManager").value.trim();
-      const club = document.getElementById("inClub").value.trim();
-      const tactic = document.getElementById("inTactic").value;
-
+    function startCareer() {
+      const manager = document.getElementById("inpManager").value.trim();
+      const club = document.getElementById("inpClub").value.trim();
+      const formation = document.getElementById("inpFormation").value;
       if (!manager || !club) {
-        showToast("Menejer ismi va klub nomini kiriting.");
+        toast("Menejer ismi va klub nomini kiriting.");
         return;
       }
-
-      gameData = makeFreshSave(manager, club, tactic);
-      saveGame();
-      showToast(`Xush kelibsiz, ${club}! Gareth Bale maydonga tayyor.`);
+      save = makeSave(manager, club, formation);
+      persist();
+      toast(`${club} klubi tayyor! Gareth Bale safda.`);
     }
 
-    function resetAccount() {
-      stopMatchLoop();
-      localStorage.removeItem(SAVE_KEY);
-      gameData = null;
-      document.getElementById("mainGame").classList.add("hidden");
-      document.getElementById("resetAccBtn").classList.add("hidden");
-      document.getElementById("splashScreen").classList.remove("hidden");
-      document.getElementById("hdrClub").textContent = "Kirish ekrani — Gareth Bale";
-      document.getElementById("hdrManager").textContent = "Klub yaratilmagan";
-      document.getElementById("stCoins").textContent = "0";
-      document.getElementById("stOvr").textContent = "0";
-      document.getElementById("stStadium").textContent = "1-lv";
-      document.getElementById("stTrophies").textContent = "0";
+    function resetSave() {
+      stopMatch();
+      localStorage.removeItem(STORAGE_KEY);
+      save = null;
+      document.getElementById("gameMain").classList.add("hidden");
+      document.getElementById("resetBtn").classList.add("hidden");
+      document.getElementById("introScreen").classList.remove("hidden");
+      document.getElementById("topClub").textContent = "Dream League Soccer 2019";
+      document.getElementById("topManager").textContent = "Akkaunt yaratilmagan";
+      document.getElementById("hudCoins").textContent = "0";
+      document.getElementById("hudOvr").textContent = "0";
+      document.getElementById("hudStad").textContent = "1-lv";
+      document.getElementById("hudCup").textContent = "0";
     }
 
-    function calcTeamOvr() {
-      if (!gameData || !gameData.squad.length) return 0;
-      const total = gameData.squad.reduce((sum, p) => sum + p.ovr, 0);
-      return Math.round(total / gameData.squad.length);
+    function getAvgOvr() {
+      if (!save || !save.squad.length) return 0;
+      return Math.round(save.squad.reduce((a, b) => a + b.ovr, 0) / save.squad.length);
     }
 
-    function calcStadiumBonus(lv = gameData.stadiumLevel) {
-      return 140 + (lv - 1) * 95;
+    function stadBonus(lv = save.stadium) {
+      return 150 + (lv - 1) * 95;
     }
 
-    function calcStadiumCost(lv = gameData.stadiumLevel) {
+    function stadCost(lv = save.stadium) {
       return lv * 360;
     }
 
-    function openTab(tabId) {
-      document.querySelectorAll(".tab-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.tab === tabId);
+    function switchTab(tab) {
+      document.querySelectorAll(".menu-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      ["squad", "transfers", "stadium", "match"].forEach(id => {
+        document.getElementById(`tab-${id}`).classList.toggle("hidden", id !== tab);
       });
-      ["squad", "market", "stadium", "tournament"].forEach(id => {
-        document.getElementById(`tab-${id}`).classList.toggle("hidden", id !== tabId);
-      });
-      if (tabId !== "tournament") stopMatchLoop();
+      if (tab !== "match") stopMatch();
     }
 
-    function setPosFilter(group) {
-      activeFilter = group;
-      document.querySelectorAll(".chip-btn").forEach(b => {
-        b.classList.toggle("active", b.dataset.pos === group);
-      });
+    function filterMarket(grp) {
+      grpFilter = grp;
+      document.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c.dataset.grp === grp));
       renderMarket();
     }
 
-    function upgradePlayer(id) {
-      const p = gameData.squad.find(x => x.id === id);
+    function boostPlayer(id) {
+      const p = save.squad.find(x => x.id === id);
       if (!p || p.ovr >= 99) return;
       const cost = (p.ovr - 75) * 18;
-      if (gameData.coins < cost) {
-        showToast(`Yetarli tanga yo‘q (${cost} tanga kerak).`);
+      if (save.coins < cost) {
+        toast(`Yetarli tanga yo‘q (${cost} tanga kerak).`);
         return;
       }
-      gameData.coins -= cost;
+      save.coins -= cost;
       p.ovr += 1;
-      saveGame();
-      showToast(`${p.name} reytingi ${p.ovr} ga ko‘tarildi!`);
+      p.spd = Math.min(99, p.spd + 1);
+      p.pas = Math.min(99, p.pas + 1);
+      p.sht = Math.min(99, p.sht + 1);
+      persist();
+      toast(`${p.name} -> OVR ${p.ovr}!`);
     }
 
-    function signPlayer(id) {
-      const item = TRANSFER_POOL.find(x => x.id === id);
-      if (!item || gameData.squad.some(x => x.id === item.id)) return;
-      if (gameData.coins < item.price) {
-        showToast(`Yetarli tanga yo‘q (${item.price} tanga kerak).`);
+    function buyTransfer(id) {
+      const item = MARKET.find(x => x.id === id);
+      if (!item || save.squad.some(x => x.id === item.id)) return;
+      if (save.coins < item.price) {
+        toast(`Yetarli tanga yo‘q (${item.price} tanga kerak).`);
         return;
       }
-      gameData.coins -= item.price;
-      gameData.squad.push({ ...item });
-      saveGame();
-      showToast(`${item.name} klubga qo‘shildi!`);
+      save.coins -= item.price;
+      save.squad.push({ ...item });
+      persist();
+      toast(`${item.name} klubga qo‘shildi!`);
     }
 
-    function upgradeStadium() {
-      const cost = calcStadiumCost();
-      if (gameData.coins < cost) {
-        showToast(`Stadion uchun ${cost} tanga kerak.`);
+    function buildStadium() {
+      const cost = stadCost();
+      if (save.coins < cost) {
+        toast(`Stadion uchun ${cost} tanga kerak.`);
         return;
       }
-      gameData.coins -= cost;
-      gameData.stadiumLevel += 1;
-      saveGame();
-      showToast(`Stadion ${gameData.stadiumLevel}-darajaga ko‘tarildi!`);
+      save.coins -= cost;
+      save.stadium += 1;
+      persist();
+      toast(`Stadion ${save.stadium}-darajaga ko‘tarildi!`);
     }
 
-    function logEvent(msg) {
-      const box = document.getElementById("eventLog");
-      const div = document.createElement("div");
-      div.className = "log-line";
-      div.innerHTML = msg;
-      box.prepend(div);
+    function addFeed(html) {
+      const box = document.getElementById("matchFeed");
+      const row = document.createElement("div");
+      row.className = "feed-row";
+      row.innerHTML = html;
+      box.prepend(row);
     }
 
-    // --- JONLI MAYDON O'YINI ---
-    const canvas = document.getElementById("pitch");
+    // --- MAYDON O'YINI ---
+    const canvas = document.getElementById("gameCanvas");
     const ctx = canvas.getContext("2d");
 
-    let matchActive = false;
-    let matchSeconds = 60;
-    let goalsFor = 0;
-    let goalsAgainst = 0;
-    let rafId = null;
-    let timerId = null;
-    let oppTimer = 0;
-    let isSprinting = false;
+    let running = false;
+    let secs = 60;
+    let hGoals = 0;
+    let aGoals = 0;
+    let frameId = null;
+    let clockId = null;
+    let aiTick = 0;
+    let sprintOn = false;
 
-    const moveKeys = { up: false, down: false, left: false, right: false };
-    const hero = { x: 250, y: 250, r: 16 };
-    const mate = { x: 420, y: 145, r: 15 };
-    const rival = { x: 650, y: 250, r: 16 };
-    const ball = { x: 268, y: 250, vx: 0, vy: 0, r: 8, holder: "hero" };
+    const keys = { up: false, down: false, left: false, right: false };
+    const pUser = { x: 250, y: 245, r: 16 };
+    const pMate = { x: 415, y: 145, r: 15 };
+    const pOpp = { x: 650, y: 245, r: 16 };
+    const ball = { x: 268, y: 245, vx: 0, vy: 0, r: 8, who: "user" };
 
-    function setMove(dir, stateVal) {
-      moveKeys[dir] = stateVal;
+    function setKey(k, v) {
+      keys[k] = v;
     }
 
     window.addEventListener("keydown", e => {
       const k = e.key.toLowerCase();
-      if (k === "w" || e.key === "ArrowUp") moveKeys.up = true;
-      if (k === "s" || e.key === "ArrowDown") moveKeys.down = true;
-      if (k === "a" || e.key === "ArrowLeft") moveKeys.left = true;
-      if (k === "d" || e.key === "ArrowRight") moveKeys.right = true;
-      if (k === "shift") isSprinting = true;
-      if (k === " ") { e.preventDefault(); doShoot(); }
-      if (k === "e" || k === "p") doPass();
+      if (k === "w" || e.key === "ArrowUp") keys.up = true;
+      if (k === "s" || e.key === "ArrowDown") keys.down = true;
+      if (k === "a" || e.key === "ArrowLeft") keys.left = true;
+      if (k === "d" || e.key === "ArrowRight") keys.right = true;
+      if (k === "shift") sprintOn = true;
+      if (k === " ") { e.preventDefault(); actionShoot(); }
+      if (k === "e" || k === "p") actionPass();
     });
 
     window.addEventListener("keyup", e => {
       const k = e.key.toLowerCase();
-      if (k === "w" || e.key === "ArrowUp") moveKeys.up = false;
-      if (k === "s" || e.key === "ArrowDown") moveKeys.down = false;
-      if (k === "a" || e.key === "ArrowLeft") moveKeys.left = false;
-      if (k === "d" || e.key === "ArrowRight") moveKeys.right = false;
-      if (k === "shift") isSprinting = false;
+      if (k === "w" || e.key === "ArrowUp") keys.up = false;
+      if (k === "s" || e.key === "ArrowDown") keys.down = false;
+      if (k === "a" || e.key === "ArrowLeft") keys.left = false;
+      if (k === "d" || e.key === "ArrowRight") keys.right = false;
+      if (k === "shift") sprintOn = false;
     });
 
-    function resetField() {
-      hero.x = 250; hero.y = 250;
-      mate.x = 420; mate.y = 145;
-      rival.x = 650; rival.y = 250;
-      ball.x = hero.x + 18; ball.y = hero.y;
+    function resetPitch() {
+      pUser.x = 250; pUser.y = 245;
+      pMate.x = 415; pMate.y = 145;
+      pOpp.x = 650; pOpp.y = 245;
+      ball.x = pUser.x + 18; ball.y = pUser.y;
       ball.vx = 0; ball.vy = 0;
-      ball.holder = "hero";
+      ball.who = "user";
     }
 
-    function startTournament() {
-      stopMatchLoop();
-      gameData.tour = { active: true, step: 0, finished: false };
-      goalsFor = 0;
-      goalsAgainst = 0;
-      document.getElementById("scoreHome").textContent = "0";
-      document.getElementById("scoreAway").textContent = "0";
-      const stg = TOURNAMENT_STAGES[0];
-      document.getElementById("homeTeamName").textContent = gameData.club;
-      document.getElementById("homeTeamOvr").textContent = `OVR ${calcTeamOvr()}`;
-      document.getElementById("awayTeamName").textContent = stg.rival;
-      document.getElementById("awayTeamOvr").textContent = `OVR ${stg.ovr}`;
-      logEvent(`Turnir boshlandi: <strong>${stg.stage}</strong> — raqib <strong>${stg.rival}</strong>.`);
-      saveGame();
+    function initCup() {
+      stopMatch();
+      save.cup = { active: true, idx: 0, done: false };
+      hGoals = 0;
+      aGoals = 0;
+      document.getElementById("gHome").textContent = "0";
+      document.getElementById("gAway").textContent = "0";
+      const stg = CUP_STAGES[0];
+      document.getElementById("homeClubTitle").textContent = save.club;
+      document.getElementById("homeClubOvr").textContent = `OVR ${getAvgOvr()}`;
+      document.getElementById("awayClubTitle").textContent = stg.rival;
+      document.getElementById("awayClubOvr").textContent = `OVR ${stg.ovr}`;
+      addFeed(`Turnir boshlandi: <strong>${stg.stage}</strong> (${stg.rival}).`);
+      persist();
     }
 
     function startMatch() {
-      if (!gameData || !gameData.tour.active || matchActive) return;
-      goalsFor = 0;
-      goalsAgainst = 0;
-      matchSeconds = 60;
-      oppTimer = 0;
-      document.getElementById("scoreHome").textContent = "0";
-      document.getElementById("scoreAway").textContent = "0";
-      document.getElementById("matchClock").textContent = "60s";
-      resetField();
-      matchActive = true;
-      logEvent("<strong>O‘yin boshlandi!</strong> Maydonda harakatlan, pas ber va gol ur!");
+      if (!save || !save.cup.active || running) return;
+      hGoals = 0;
+      aGoals = 0;
+      secs = 60;
+      aiTick = 0;
+      document.getElementById("gHome").textContent = "0";
+      document.getElementById("gAway").textContent = "0";
+      document.getElementById("matchTimer").textContent = "60s";
+      resetPitch();
+      running = true;
+      addFeed("<strong>Hushtak chalindi!</strong> O‘yin boshlandi!");
 
-      timerId = setInterval(() => {
-        matchSeconds -= 1;
-        document.getElementById("matchClock").textContent = `${matchSeconds}s`;
-        if (matchSeconds <= 0) endMatch();
+      clockId = setInterval(() => {
+        secs -= 1;
+        document.getElementById("matchTimer").textContent = `${secs}s`;
+        if (secs <= 0) finishMatch();
       }, 1000);
 
-      stepMatchLoop();
+      loopPitch();
     }
 
-    function stopMatchLoop() {
-      matchActive = false;
-      clearInterval(timerId);
-      cancelAnimationFrame(rafId);
+    function stopMatch() {
+      running = false;
+      clearInterval(clockId);
+      cancelAnimationFrame(frameId);
     }
 
-    function doPass() {
-      if (!matchActive) return;
-      if (ball.holder === "hero") {
-        ball.holder = null;
-        const dx = mate.x - ball.x;
-        const dy = mate.y - ball.y;
+    function actionPass() {
+      if (!running) return;
+      if (ball.who === "user") {
+        ball.who = null;
+        const dx = pMate.x - ball.x;
+        const dy = pMate.y - ball.y;
         const d = Math.hypot(dx, dy) || 1;
         ball.vx = (dx / d) * 9.8;
         ball.vy = (dy / d) * 9.8;
-        logEvent("Jamoadoshga pas uzatildi.");
+        addFeed("Pas uzatildi.");
       }
     }
 
-    function doShoot() {
-      if (!matchActive) return;
-      if (ball.holder === "hero" || ball.holder === "mate") {
-        const shooter = ball.holder === "hero" ? hero : mate;
-        ball.holder = null;
+    function actionShoot() {
+      if (!running) return;
+      if (ball.who === "user" || ball.who === "mate") {
+        const sh = ball.who === "user" ? pUser : pMate;
+        ball.who = null;
         const gx = canvas.width - 36;
-        const gy = canvas.height / 2 + (Math.random() * 56 - 28);
-        const dx = gx - shooter.x;
-        const dy = gy - shooter.y;
+        const gy = canvas.height / 2 + (Math.random() * 54 - 27);
+        const dx = gx - sh.x;
+        const dy = gy - sh.y;
         const d = Math.hypot(dx, dy) || 1;
-        const boost = Math.max(0, (calcTeamOvr() - 80) * 0.25);
-        ball.vx = (dx / d) * (13.2 + boost);
-        ball.vy = (dy / d) * (13.2 + boost);
-        logEvent("Darvozaga zarba berildi!");
+        const power = Math.max(0, (getAvgOvr() - 80) * 0.25);
+        ball.vx = (dx / d) * (13.2 + power);
+        ball.vy = (dy / d) * (13.2 + power);
+        addFeed("Darvozaga zarba!");
       }
     }
 
-    function registerGoal(side) {
-      if (side === "home") {
-        goalsFor += 1;
-        document.getElementById("scoreHome").textContent = goalsFor;
-        logEvent(`<strong>GOL!</strong> ${gameData.club} hisobni oshirdi (${goalsFor}:${goalsAgainst})!`);
-        showToast("GOOOOL!");
+    function goalScored(team) {
+      if (team === "home") {
+        hGoals += 1;
+        document.getElementById("gHome").textContent = hGoals;
+        addFeed(`<strong>GOOOOL!</strong> ${save.club} (${hGoals}:${aGoals})!`);
+        toast("GOOOOL!");
       } else {
-        goalsAgainst += 1;
-        document.getElementById("scoreAway").textContent = goalsAgainst;
-        logEvent(`Raqib gol urdi (${goalsFor}:${goalsAgainst}).`);
+        aGoals += 1;
+        document.getElementById("gAway").textContent = aGoals;
+        addFeed(`Raqib gol urdi (${hGoals}:${aGoals}).`);
       }
-      resetField();
+      resetPitch();
     }
 
-    function endMatch() {
-      stopMatchLoop();
-      const stg = TOURNAMENT_STAGES[gameData.tour.step];
-      const bonus = calcStadiumBonus();
-
-      let won = goalsFor > goalsAgainst;
-      if (goalsFor === goalsAgainst) {
-        won = (calcTeamOvr() + gameData.stadiumLevel) >= stg.ovr;
+    function finishMatch() {
+      stopMatch();
+      const stg = CUP_STAGES[save.cup.idx];
+      const bonus = stadBonus();
+      let win = hGoals > aGoals;
+      if (hGoals === aGoals) {
+        win = (getAvgOvr() + save.stadium) >= stg.ovr;
       }
+      const reward = win ? stg.prize + bonus : Math.round(bonus * 0.6);
+      save.coins += reward;
 
-      const reward = won ? stg.prize + bonus : Math.round(bonus * 0.6);
-      gameData.coins += reward;
-
-      if (won) {
-        logEvent(`<strong>${stg.stage} yutildi!</strong> ${gameData.club} ${goalsFor}:${goalsAgainst} ${stg.rival} (+${reward} tanga).`);
-        if (gameData.tour.step === TOURNAMENT_STAGES.length - 1) {
-          gameData.trophies += 1;
-          gameData.tour.active = false;
-          gameData.tour.finished = true;
-          logEvent(`<strong>CHEMPION!</strong> ${gameData.club} 2019 Cup kubogini qo‘lga kiritdi!`);
-          showToast("Tabriklaymiz! Kubok sizniki!");
+      if (win) {
+        addFeed(`<strong>${stg.stage} yutildi!</strong> ${save.club} ${hGoals}:${aGoals} ${stg.rival} (+${reward} tanga).`);
+        if (save.cup.idx === CUP_STAGES.length - 1) {
+          save.cups += 1;
+          save.cup.active = false;
+          save.cup.done = true;
+          addFeed(`<strong>CHEMPION!</strong> ${save.club} 2019 Kubogini yutdi!`);
+          toast("Tabriklaymiz! Kubok sizniki!");
         } else {
-          gameData.tour.step += 1;
-          const nextStg = TOURNAMENT_STAGES[gameData.tour.step];
-          logEvent(`Keyingi bosqich: <strong>${nextStg.stage}</strong> (${nextStg.rival}).`);
-          showToast(`${stg.stage} g‘alabasi!`);
+          save.cup.idx += 1;
+          addFeed(`Keyingi bosqich: <strong>${CUP_STAGES[save.cup.idx].stage}</strong>.`);
+          toast(`${stg.stage} g‘alabasi!`);
         }
       } else {
-        gameData.tour.active = false;
-        gameData.tour.finished = true;
-        logEvent(`<strong>Mag‘lubiyat:</strong> ${gameData.club} ${goalsFor}:${goalsAgainst} ${stg.rival} (+${reward} tanga).`);
-        showToast("O‘yin tugadi. Tarkibni kuchaytirib yana sinab ko‘r!");
+        save.cup.active = false;
+        save.cup.done = true;
+        addFeed(`<strong>Mag‘lubiyat:</strong> ${save.club} ${hGoals}:${aGoals} ${stg.rival} (+${reward} tanga).`);
+        toast("Turnir tugadi. Tarkibni kuchaytirib yana urinib ko‘r!");
       }
 
-      saveGame();
+      persist();
     }
 
-    function updateMatch() {
-      const stg = TOURNAMENT_STAGES[gameData.tour.step] || { ovr: 82 };
-      const speedMult = 1 + (calcTeamOvr() - 80) * 0.012;
-      const spd = (isSprinting ? 5.7 : 4.0) * speedMult;
+    function tickPhysics() {
+      const stg = CUP_STAGES[save.cup.idx] || { ovr: 82 };
+      const mult = 1 + (getAvgOvr() - 80) * 0.012;
+      const spd = (sprintOn ? 5.7 : 4.0) * mult;
 
       let mx = 0, my = 0;
-      if (moveKeys.up) my -= 1;
-      if (moveKeys.down) my += 1;
-      if (moveKeys.left) mx -= 1;
-      if (moveKeys.right) mx += 1;
+      if (keys.up) my -= 1;
+      if (keys.down) my += 1;
+      if (keys.left) mx -= 1;
+      if (keys.right) mx += 1;
       if (mx && my) { mx *= 0.7071; my *= 0.7071; }
 
-      hero.x = Math.max(44, Math.min(canvas.width - 44, hero.x + mx * spd));
-      hero.y = Math.max(44, Math.min(canvas.height - 44, hero.y + my * spd));
+      pUser.x = Math.max(44, Math.min(canvas.width - 44, pUser.x + mx * spd));
+      pUser.y = Math.max(44, Math.min(canvas.height - 44, pUser.y + my * spd));
 
-      const targetMateX = Math.min(canvas.width - 135, hero.x + 115);
-      const targetMateY = hero.y < canvas.height / 2 ? canvas.height * 0.72 : canvas.height * 0.28;
-      mate.x += (targetMateX - mate.x) * 0.03;
-      mate.y += (targetMateY - mate.y) * 0.03;
+      const tx = Math.min(canvas.width - 135, pUser.x + 115);
+      const ty = pUser.y < canvas.height / 2 ? canvas.height * 0.72 : canvas.height * 0.28;
+      pMate.x += (tx - pMate.x) * 0.03;
+      pMate.y += (ty - pMate.y) * 0.03;
 
-      const rivalSpd = 2.6 + (stg.ovr - 78) * 0.06;
-      const rdx = ball.x - rival.x;
-      const rdy = ball.y - rival.y;
-      const rd = Math.hypot(rdx, rdy) || 1;
-      rival.x += (rdx / rd) * rivalSpd;
-      rival.y += (rdy / rd) * rivalSpd;
+      const oppSpd = 2.6 + (stg.ovr - 78) * 0.06;
+      const odx = ball.x - pOpp.x;
+      const ody = ball.y - pOpp.y;
+      const od = Math.hypot(odx, ody) || 1;
+      pOpp.x += (odx / od) * oppSpd;
+      pOpp.y += (ody / od) * oppSpd;
 
-      if (ball.holder === "hero") {
-        ball.x = hero.x + (mx >= 0 ? 18 : -18);
-        ball.y = hero.y + my * 10;
-        if (Math.hypot(ball.x - rival.x, ball.y - rival.y) < 22 && Math.random() < 0.035) {
-          ball.holder = "rival";
-          showToast("Raqib to‘pni olib qo‘ydi!");
+      if (ball.who === "user") {
+        ball.x = pUser.x + (mx >= 0 ? 18 : -18);
+        ball.y = pUser.y + my * 10;
+        if (Math.hypot(ball.x - pOpp.x, ball.y - pOpp.y) < 22 && Math.random() < 0.035) {
+          ball.who = "opp";
+          toast("Raqib to‘pni oldi!");
         }
-      } else if (ball.holder === "mate") {
-        ball.x = mate.x + 16;
-        ball.y = mate.y;
-        if (Math.random() < 0.03) doShoot();
-      } else if (ball.holder === "rival") {
-        ball.x = rival.x - 16;
-        ball.y = rival.y;
-        oppTimer += 1;
-        if (Math.hypot(ball.x - hero.x, ball.y - hero.y) < 24) {
-          ball.holder = "hero";
-          oppTimer = 0;
-          showToast("To‘pni qaytarding!");
-        } else if (oppTimer > 185) {
-          oppTimer = 0;
-          if (Math.random() < 0.34) registerGoal("away");
-          else ball.holder = null;
+      } else if (ball.who === "mate") {
+        ball.x = pMate.x + 16;
+        ball.y = pMate.y;
+        if (Math.random() < 0.03) actionShoot();
+      } else if (ball.who === "opp") {
+        ball.x = pOpp.x - 16;
+        ball.y = pOpp.y;
+        aiTick += 1;
+        if (Math.hypot(ball.x - pUser.x, ball.y - pUser.y) < 24) {
+          ball.who = "user";
+          aiTick = 0;
+          toast("To‘pni qaytarding!");
+        } else if (aiTick > 185) {
+          aiTick = 0;
+          if (Math.random() < 0.34) goalScored("away");
+          else ball.who = null;
         }
       } else {
         ball.x += ball.vx;
@@ -1111,28 +1146,28 @@
         ball.vx *= 0.965;
         ball.vy *= 0.965;
 
-        const gTop = canvas.height / 2 - 56;
-        const gBot = canvas.height / 2 + 56;
+        const gTop = canvas.height / 2 - 55;
+        const gBot = canvas.height / 2 + 55;
         if (ball.x >= canvas.width - 42 && ball.y > gTop && ball.y < gBot) {
-          registerGoal("home");
+          goalScored("home");
           return;
         }
 
         if (ball.y < 36 || ball.y > canvas.height - 36) ball.vy *= -0.8;
         if (ball.x < 36 || ball.x > canvas.width - 36) ball.vx *= -0.7;
 
-        if (Math.hypot(ball.x - hero.x, ball.y - hero.y) < 23) ball.holder = "hero";
-        else if (Math.hypot(ball.x - mate.x, ball.y - mate.y) < 22) ball.holder = "mate";
-        else if (Math.hypot(ball.x - rival.x, ball.y - rival.y) < 23) ball.holder = "rival";
+        if (Math.hypot(ball.x - pUser.x, ball.y - pUser.y) < 23) ball.who = "user";
+        else if (Math.hypot(ball.x - pMate.x, ball.y - pMate.y) < 22) ball.who = "mate";
+        else if (Math.hypot(ball.x - pOpp.x, ball.y - pOpp.y) < 23) ball.who = "opp";
       }
     }
 
-    function drawField() {
+    function paintPitch() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = "#156536";
+      ctx.fillStyle = "#177036";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      ctx.strokeStyle = "rgba(255,255,255,0.75)";
+      ctx.strokeStyle = "rgba(255,255,255,0.8)";
       ctx.lineWidth = 3;
       ctx.strokeRect(32, 32, canvas.width - 64, canvas.height - 64);
 
@@ -1142,134 +1177,131 @@
       ctx.stroke();
 
       ctx.beginPath();
-      ctx.arc(canvas.width / 2, canvas.height / 2, 60, 0, Math.PI * 2);
+      ctx.arc(canvas.width / 2, canvas.height / 2, 58, 0, Math.PI * 2);
       ctx.stroke();
 
-      ctx.strokeRect(32, canvas.height / 2 - 88, 92, 176);
-      ctx.strokeRect(canvas.width - 124, canvas.height / 2 - 88, 92, 176);
+      ctx.strokeRect(32, canvas.height / 2 - 86, 90, 172);
+      ctx.strokeRect(canvas.width - 122, canvas.height / 2 - 86, 90, 172);
 
-      ctx.fillStyle = "rgba(255, 209, 102, 0.28)";
-      ctx.fillRect(canvas.width - 38, canvas.height / 2 - 56, 12, 112);
+      ctx.fillStyle = "rgba(255, 208, 0, 0.3)";
+      ctx.fillRect(canvas.width - 38, canvas.height / 2 - 55, 12, 110);
 
-      // Boshqariladigan o'yinchi
-      ctx.fillStyle = "#00f0ff";
+      ctx.fillStyle = "#ffd000";
       ctx.beginPath();
-      ctx.arc(hero.x, hero.y, hero.r, 0, Math.PI * 2);
+      ctx.arc(pUser.x, pUser.y, pUser.r, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = "#041320";
+      ctx.fillStyle = "#07192f";
       ctx.font = "bold 10px sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText("SEN", hero.x, hero.y + 3.5);
+      ctx.fillText("SEN", pUser.x, pUser.y + 3.5);
 
-      // Jamoadosh
-      ctx.fillStyle = "#8aff80";
+      ctx.fillStyle = "#48b5ff";
       ctx.beginPath();
-      ctx.arc(mate.x, mate.y, mate.r, 0, Math.PI * 2);
+      ctx.arc(pMate.x, pMate.y, pMate.r, 0, Math.PI * 2);
       ctx.fill();
 
-      // Raqib
-      ctx.fillStyle = "#ff5c77";
+      ctx.fillStyle = "#ff4d6d";
       ctx.beginPath();
-      ctx.arc(rival.x, rival.y, rival.r, 0, Math.PI * 2);
+      ctx.arc(pOpp.x, pOpp.y, pOpp.r, 0, Math.PI * 2);
       ctx.fill();
 
-      // To'p
       ctx.fillStyle = "#ffffff";
       ctx.beginPath();
       ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
       ctx.fill();
     }
 
-    function stepMatchLoop() {
-      if (!matchActive) return;
-      updateMatch();
-      drawField();
-      rafId = requestAnimationFrame(stepMatchLoop);
+    function loopPitch() {
+      if (!running) return;
+      tickPhysics();
+      paintPitch();
+      frameId = requestAnimationFrame(loopPitch);
     }
 
-    function cardTemplate(p, isMarket, owned) {
-      const initials = p.name.split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
+    function playerCard(p, isMarket, owned) {
+      const init = p.name.split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
       const cost = isMarket ? p.price : (p.ovr - 75) * 18;
-      const btnLabel = isMarket
-        ? (owned ? "Jamoaga olingan" : `Transfer (${cost})`)
-        : `+1 OVR (${cost})`;
-      const btnCls = isMarket ? (owned ? "btn-ghost" : "btn-gold") : "btn-cyan";
-      const fnName = isMarket ? `signPlayer('${p.id}')` : `upgradePlayer('${p.id}')`;
+      const btnText = isMarket
+        ? (owned ? "Jamoaga olingan" : `Sotib olish (${cost})`)
+        : `+1 Reyting (${cost})`;
+      const btnCls = isMarket ? (owned ? "btn-dark" : "btn-yellow") : "btn-blue";
+      const fn = isMarket ? `buyTransfer('${p.id}')` : `boostPlayer('${p.id}')`;
 
       return `
-        <div class="player-card">
-          <div class="player-top">
-            <div class="portrait">
-              <img src="${p.photo || ""}" alt="${p.name}" onerror="this.style.display='none'; this.parentElement.textContent='${initials}';" />
+        <div class="dls-card">
+          <div class="dls-card-top">
+            <div class="face-box">
+              <img src="${p.img || ""}" alt="${p.name}" onerror="this.style.display='none'; this.parentElement.textContent='${init}';" />
             </div>
             <div>
-              <span class="ovr-badge">OVR ${p.ovr}</span>
-              <div style="font-weight:800;font-size:14px;">${p.name}</div>
-              <div class="pos-text">${p.pos} • ${p.nation}</div>
-              <div class="sub-text">${isMarket ? `Narx: ${cost} tanga` : `Kuchaytirish: ${cost} tanga`}</div>
+              <div><span class="rating-pill">${p.ovr}</span><span class="pos-tag">${p.pos} • ${p.nat}</span></div>
+              <div style="font-weight:900;font-size:14px;margin-top:3px;">${p.name}</div>
+              <div style="font-size:11px;color:var(--soft);">${isMarket ? `Narx: ${cost} tanga` : `Kuchaytirish: ${cost} tanga`}</div>
             </div>
           </div>
-          <button class="${btnCls}" ${owned ? "disabled" : ""} onclick="${fnName}">${btnLabel}</button>
+          <div class="stats-mini">
+            <div><b>${p.spd}</b>SPD</div>
+            <div><b>${p.pas}</b>PAS</div>
+            <div><b>${p.sht}</b>SHT</div>
+          </div>
+          <button class="${btnCls}" ${owned ? "disabled" : ""} onclick="${fn}">${btnText}</button>
         </div>
       `;
     }
 
     function renderMarket() {
-      if (!gameData) return;
-      const list = activeFilter === "ALL"
-        ? TRANSFER_POOL
-        : TRANSFER_POOL.filter(p => p.group === activeFilter);
-
-      document.getElementById("marketList").innerHTML =
-        list.map(m => cardTemplate(m, true, gameData.squad.some(s => s.id === m.id))).join("");
+      if (!save) return;
+      const arr = grpFilter === "ALL" ? MARKET : MARKET.filter(x => x.grp === grpFilter);
+      document.getElementById("marketCards").innerHTML =
+        arr.map(m => playerCard(m, true, save.squad.some(s => s.id === m.id))).join("");
     }
 
-    function renderUI() {
-      if (!gameData) return;
-      document.getElementById("splashScreen").classList.add("hidden");
-      document.getElementById("mainGame").classList.remove("hidden");
-      document.getElementById("resetAccBtn").classList.remove("hidden");
+    function render() {
+      if (!save) return;
+      document.getElementById("introScreen").classList.add("hidden");
+      document.getElementById("gameMain").classList.remove("hidden");
+      document.getElementById("resetBtn").classList.remove("hidden");
 
-      document.getElementById("hdrClub").textContent = `${gameData.club} (${gameData.tactic})`;
-      document.getElementById("hdrManager").textContent = `Menejer: ${gameData.manager}`;
-      document.getElementById("stCoins").textContent = gameData.coins;
-      document.getElementById("stOvr").textContent = calcTeamOvr();
-      document.getElementById("stStadium").textContent = `${gameData.stadiumLevel}-lv`;
-      document.getElementById("stTrophies").textContent = gameData.trophies;
-      document.getElementById("squadTotal").textContent = gameData.squad.length;
+      document.getElementById("topClub").textContent = save.club;
+      document.getElementById("topManager").textContent = `Menejer: ${save.manager}`;
+      document.getElementById("hudCoins").textContent = save.coins;
+      document.getElementById("hudOvr").textContent = getAvgOvr();
+      document.getElementById("hudStad").textContent = `${save.stadium}-lv`;
+      document.getElementById("hudCup").textContent = save.cups;
+      document.getElementById("squadCount").textContent = save.squad.length;
+      document.getElementById("formationLabel").textContent = save.formation;
 
-      document.getElementById("squadList").innerHTML =
-        gameData.squad.map(p => cardTemplate(p, false, false)).join("");
+      document.getElementById("squadCards").innerHTML =
+        save.squad.map(p => playerCard(p, false, false)).join("");
 
       renderMarket();
 
-      const cap = 18000 + (gameData.stadiumLevel - 1) * 14000;
-      document.getElementById("stadTitle").textContent = `${gameData.stadiumLevel}-darajali Stadion`;
-      document.getElementById("stadInfo").textContent =
-        `Sig‘im: ${cap.toLocaleString()} tomoshabin • O‘yin bonusi: +${calcStadiumBonus()} tanga`;
-      document.getElementById("stadUpgradeBtn").textContent =
-        `Stadionni qurish (${calcStadiumCost()} tanga)`;
+      const cap = 18000 + (save.stadium - 1) * 14000;
+      document.getElementById("stadName").textContent = `${save.stadium}-darajali Stadion`;
+      document.getElementById("stadDesc").textContent =
+        `Sig‘im: ${cap.toLocaleString()} tomoshabin • O‘yin bonusi: +${stadBonus()} tanga`;
+      document.getElementById("stadBtn").textContent = `Stadionni qurish (${stadCost()} tanga)`;
 
-      const stgText = gameData.tour.active
-        ? TOURNAMENT_STAGES[gameData.tour.step].stage
-        : (gameData.tour.finished ? "Yakunlangan" : "Boshlanmagan");
-      document.getElementById("tourStage").textContent = stgText;
-      document.getElementById("playMatchBtn").disabled = !gameData.tour.active || matchActive;
+      const stgText = save.cup.active
+        ? CUP_STAGES[save.cup.idx].stage
+        : (save.cup.done ? "Yakunlangan" : "Boshlanmagan");
+      document.getElementById("cupStage").textContent = stgText;
+      document.getElementById("kickoffBtn").disabled = !save.cup.active || running;
 
-      if (gameData.tour.active) {
-        const currentStg = TOURNAMENT_STAGES[gameData.tour.step];
-        document.getElementById("homeTeamName").textContent = gameData.club;
-        document.getElementById("homeTeamOvr").textContent = `OVR ${calcTeamOvr()}`;
-        document.getElementById("awayTeamName").textContent = currentStg.rival;
-        document.getElementById("awayTeamOvr").textContent = `OVR ${currentStg.ovr}`;
+      if (save.cup.active) {
+        const cur = CUP_STAGES[save.cup.idx];
+        document.getElementById("homeClubTitle").textContent = save.club;
+        document.getElementById("homeClubOvr").textContent = `OVR ${getAvgOvr()}`;
+        document.getElementById("awayClubTitle").textContent = cur.rival;
+        document.getElementById("awayClubOvr").textContent = `OVR ${cur.ovr}`;
       }
 
-      drawField();
+      paintPitch();
     }
 
-    loadGame();
-    if (gameData) renderUI();
-    else drawField();
+    restore();
+    if (save) render();
+    else paintPitch();
   </script>
 </body>
 </html>
