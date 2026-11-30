@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DLS 2019 Web Edition — Klub & Turnir</title>
+  <style>
+    :root {
+      --bg: #07121e;
+      --panel: #0e2236;
+      --panel-2: #14304b;
+      --accent: #00e5ff;
+      --accent-2: #7dffb3;
+      --gold: #ffd166;
+      --text: #f3f8ff;
+      --muted: #9ab3cc;
+      --danger: #ff5c77;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #133252 0%, var(--bg) 65%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 40px;
+    }
+
+    header {
+      background: rgba(8, 20, 34, 0.9);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+    }
+
+    .top-bar {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #04101c;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+    }
+
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .pill {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill strong {
+      color: var(--gold);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 20px auto;
+      padding: 0 16px;
+    }
+
+    .auth-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      max-width: 520px;
+      margin: 40px auto;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+    }
+
+    .auth-card h1 {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    .auth-card p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      margin-top: 12px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 13px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #041320;
+      width: 100%;
+      margin-top: 18px;
+      padding: 12px;
+      font-size: 15px;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #041320;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #1c1400;
+    }
+
+    .btn-ghost {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-danger {
+      background: rgba(255, 92, 119, 0.18);
+      color: var(--danger);
+      border: 1px solid rgba(255, 92, 119, 0.35);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      background: var(--panel);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 10px 15px;
+      border-radius: 10px;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #041320;
+      border-color: transparent;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .player-card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .player-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .ovr {
+      background: var(--bg);
+      color: var(--accent-2);
+      font-weight: 800;
+      padding: 5px 9px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .pos {
+      font-size: 12px;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .stadium-visual {
+      background: linear-gradient(180deg, #0d2b1d 0%, #15472f 100%);
+      border: 1px solid rgba(125, 255, 179, 0.25);
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .pitch-box {
+      border: 2px solid rgba(255, 255, 255, 0.55);
+      border-radius: 10px;
+      padding: 26px 14px;
+      margin: 12px auto;
+      max-width: 520px;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.04) 0px,
+        rgba(255, 255, 255, 0.04) 40px,
+        transparent 40px,
+        transparent 80px
+      );
+    }
+
+    .match-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-top: 14px;
+    }
+
+    .scoreboard {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      text-align: center;
+      margin: 12px 0 18px;
+    }
+
+    .score-num {
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--accent);
+    }
+
+    .log-list {
+      max-height: 220px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 13px;
+    }
+
+    .log-item {
+      background: var(--panel);
+      padding: 8px 12px;
+      border-radius: 8px;
+      border-left: 3px solid var(--accent);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: var(--panel-2);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      z-index: 50;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="top-bar">
+      <div class="brand">
+        <span class="brand-badge">DLS 2019 WEB</span>
+        <div>
+          <div id="headerClub" style="font-weight:800;font-size:15px;">Mehmon menejer</div>
+          <div id="headerManager" style="font-size:12px;color:var(--muted);">Akkaunt yaratilmagan</div>
+        </div>
+      </div>
+      <div class="stats-bar" id="headerStats">
+        <div class="pill">Tanga: <strong id="coinsDisplay">0</strong></div>
+        <div class="pill">Jamoa reytingi: <strong id="teamOvrDisplay">0</strong></div>
+        <div class="pill">Stadion: <strong id="stadiumLvDisplay">1-lv</strong></div>
+        <div class="pill">Kuboklar: <strong id="trophiesDisplay">0</strong></div>
+        <button class="btn-ghost hidden" id="resetBtn" onclick="resetAccount()">Akkauntni tiklash</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- AKKAUNT YARATISH -->
+    <section class="auth-card" id="authScreen">
+      <h1>Klub akkauntingni yarat</h1>
+      <p>
+        2019-yil futbol ruhidagi shaxsiy klubingni tuz, tarkib yig‘ va kuchaytir,
+        stadionni kengaytir hamda turnirlarda chempion bo‘l. Ma’lumotlar brauzeringda saqlanadi.
+      </p>
+      <label for="managerInput">Menejer isming (Akkaunt)</label>
+      <input id="managerInput" type="text" placeholder="Masalan: Azizbek" maxlength="24" />
+
+      <label for="clubInput">Klub nomi</label>
+      <input id="clubInput" type="text" placeholder="Masalan: Tashkent United" maxlength="28" />
+
+      <label for="styleInput">Klub uslubi</label>
+      <select id="styleInput">
+        <option value="Hujumkor 4-3-3">Hujumkor 4-3-3</option>
+        <option value="Balansli 4-4-2">Balansli 4-4-2</option>
+        <option value="Qarshi hujum 5-3-2">Qarshi hujum 5-3-2</option>
+      </select>
+
+      <button class="btn-primary" onclick="createAccount()">Klubni boshlash</button>
+    </section>
+
+    <!-- ASOSIY O'YIN PANELI -->
+    <main id="gameScreen" class="hidden">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="squad" onclick="switchTab('squad')">Tarkib & Kuchaytirish</button>
+        <button class="tab-btn" data-tab="market" onclick="switchTab('market')">2019 Transfer Bozori</button>
+        <button class="tab-btn" data-tab="stadium" onclick="switchTab('stadium')">Stadion Qurilishi</button>
+        <button class="tab-btn" data-tab="tournament" onclick="switchTab('tournament')">Turnir & O‘yin</button>
+      </div>
+
+      <!-- 1. TARKIB VA KUCHAYTIRISH -->
+      <section id="tab-squad" class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <div>
+            <h2>Mening tarkibim</h2>
+            <p class="meta">Har bir futbolchini tanga evaziga kuchaytirib, umumiy reytingni oshir.</p>
+          </div>
+          <div class="pill">Asosiy o‘yinchilar: <strong id="squadCount">0</strong></div>
+        </div>
+        <div class="grid-3" id="squadGrid"></div>
+      </section>
+
+      <!-- 2. 2019 TRANSFER BOZORI -->
+      <section id="tab-market" class="panel hidden">
+        <h2>2019-yil ruhidagi transfer bozori</h2>
+        <p class="meta" style="margin-bottom:14px;">
+          Klassik 2018/2019 davri yulduzlaridan ilhomlangan futbolchilarni jamoangga qo‘sh.
+        </p>
+        <div class="grid-3" id="marketGrid"></div>
+      </section>
+
+      <!-- 3. STADION QURILISHI -->
+      <section id="tab-stadium" class="panel hidden">
+        <h2>Stadion qurilishi va infratuzilma</h2>
+        <p class="meta" style="margin-bottom:14px;">
+          Stadion darajasi oshgani sayin sig‘im kengayadi va har o‘yindan qo‘shimcha daromad keladi.
+        </p>
+
+        <div class="stadium-visual">
+          <div id="stadiumTitle" style="font-size:20px;font-weight:800;">1-darajali Arena</div>
+          <div class="pitch-box">
+            <div style="font-weight:700;letter-spacing:1px;">2019 CLASSIC PITCH</div>
+            <div class="meta" id="stadiumCapacityText">Sig‘im: 15,000 tomoshabin • O‘yin bonusi: +120 tanga</div>
+          </div>
+          <button class="btn-gold" id="upgradeStadiumBtn" onclick="upgradeStadium()">
+            Stadionni yangilash
+          </button>
+        </div>
+      </section>
+
+      <!-- 4. TURNIR VA O'YIN -->
+      <section id="tab-tournament" class="panel hidden">
+        <h2>2019 Cup Turniri</h2>
+        <p class="meta" style="margin-bottom:14px;">
+          3 bosqichli mini-turnir: Chorak final → Yarim final → Final. G‘alaba tanga va kubok keltiradi!
+        </p>
+
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+          <button class="btn-accent" id="startTourBtn" onclick="startTournament()">Yangi turnir boshlash</button>
+          <button class="btn-gold hidden" id="playMatchBtn" onclick="playNextMatch()">Keyingi o‘yinni o‘ynash</button>
+          <div class="pill">Bosqich: <strong id="tourStageText">Boshlanmagan</strong></div>
+        </div>
+
+        <div class="match-box">
+          <div class="scoreboard">
+            <div>
+              <div id="homeName" style="font-weight:700;">Mening klubim</div>
+              <div class="meta" id="homeOvrLabel">OVR --</div>
+            </div>
+            <div class="score-num">
+              <span id="homeScore">-</span> : <span id="awayScore">-</span>
+            </div>
+            <div>
+              <div id="awayName" style="font-weight:700;">Raqib klub</div>
+              <div class="meta" id="awayOvrLabel">OVR --</div>
+            </div>
+          </div>
+          <div class="log-list" id="matchLog">
+            <div class="log-item">Turnirni boshla va maydondagi voqealarni kuzat.</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "dls2019_web_save_v1";
+
+    const STARTER_PLAYERS = [
+      { id: "p1", name: "L. Modric (2019)", pos: "CM", ovr: 86, nation: "CRO" },
+      { id: "p2", name: "M. Salah (2019)", pos: "RW", ovr: 85, nation: "EGY" },
+      { id: "p3", name: "V. van Dijk (2019)", pos: "CB", ovr: 85, nation: "NED" },
+      { id: "p4", name: "A. Griezmann (2019)", pos: "ST", ovr: 84, nation: "FRA" },
+      { id: "p5", name: "J. Oblak (2019)", pos: "GK", ovr: 84, nation: "SVN" }
+    ];
+
+    const MARKET_PLAYERS = [
+      { id: "m1", name: "L. Messi (2019)", pos: "RW", ovr: 91, price: 900, nation: "ARG" },
+      { id: "m2", name: "Cristiano (2019)", pos: "ST", ovr: 90, price: 880, nation: "POR" },
+      { id: "m3", name: "K. Mbappe (2019)", pos: "LW", ovr: 88, price: 760, nation: "FRA" },
+      { id: "m4", name: "K. De Bruyne (2019)", pos: "CAM", ovr: 88, price: 750, nation: "BEL" },
+      { id: "m5", name: "N. Kante (2019)", pos: "CDM", ovr: 87, price: 640, nation: "FRA" },
+      { id: "m6", name: "S. Ramos (2019)", pos: "CB", ovr: 87, price: 620, nation: "ESP" }
+    ];
+
+    const TOURNAMENT_TEAMS = [
+      { stage: "Chorak final", name: "London Blues 2019", ovr: 81, reward: 220 },
+      { stage: "Yarim final", name: "Turin Black-White 2019", ovr: 85, reward: 320 },
+      { stage: "Final", name: "Catalan Blaugrana 2019", ovr: 89, reward: 550 }
+    ];
+
+    let state = null;
+
+    function defaultState(manager, club, style) {
+      return {
+        manager,
+        club,
+        style,
+        coins: 650,
+        stadiumLevel: 1,
+        trophies: 0,
+        squad: STARTER_PLAYERS.map(p => ({ ...p })),
+        tournament: {
+          active: false,
+          step: 0,
+          finished: false
+        }
+      };
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add("hidden"), 2500);
+    }
+
+    function saveState() {
+      if (!state) return;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+    }
+
+    function loadState() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      try {
+        state = JSON.parse(raw);
+      } catch (e) {
+        state = null;
+      }
+    }
+
+    function createAccount() {
+      const manager = document.getElementById("managerInput").value.trim();
+      const club = document.getElementById("clubInput").value.trim();
+      const style = document.getElementById("styleInput").value;
+
+      if (!manager || !club) {
+        showToast("Iltimos, menejer ismi va klub nomini kiriting.");
+        return;
+      }
+
+      state = defaultState(manager, club, style);
+      saveState();
+      showToast(`${club} klubi yaratildi! Omad!`);
+    }
+
+    function resetAccount() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = null;
+      document.getElementById("gameScreen").classList.add("hidden");
+      document.getElementById("authScreen").classList.remove("hidden");
+      document.getElementById("resetBtn").classList.add("hidden");
+      document.getElementById("headerClub").textContent = "Mehmon menejer";
+      document.getElementById("headerManager").textContent = "Akkaunt yaratilmagan";
+      document.getElementById("coinsDisplay").textContent = "0";
+      document.getElementById("teamOvrDisplay").textContent = "0";
+      document.getElementById("stadiumLvDisplay").textContent = "1-lv";
+      document.getElementById("trophiesDisplay").textContent = "0";
+    }
+
+    function getTeamOvr() {
+      if (!state || !state.squad.length) return 0;
+      const sum = state.squad.reduce((acc, p) => acc + p.ovr, 0);
+      return Math.round(sum / state.squad.length);
+    }
+
+    function getStadiumBonus(level = state.stadiumLevel) {
+      return 120 + (level - 1) * 90;
+    }
+
+    function getStadiumUpgradeCost(level = state.stadiumLevel) {
+      return level * 350;
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+      ["squad", "market", "stadium", "tournament"].forEach(name => {
+        document.getElementById(`tab-${name}`).classList.toggle("hidden", name !== tabName);
+      });
+    }
+
+    function trainPlayer(id) {
+      const player = state.squad.find(p => p.id === id);
+      if (!player) return;
+      if (player.ovr >= 99) {
+        showToast("Bu o‘yinchi maksimal reytingda!");
+        return;
+      }
+      const cost = (player.ovr - 75) * 18;
+      if (state.coins < cost) {
+        showToast(`Yetarli tanga yo‘q (${cost} tanga kerak).`);
+        return;
+      }
+      state.coins -= cost;
+      player.ovr += 1;
+      saveState();
+      showToast(`${player.name} reytingi ${player.ovr} ga ko‘tarildi!`);
+    }
+
+    function buyPlayer(marketId) {
+      const item = MARKET_PLAYERS.find(m => m.id === marketId);
+      if (!item) return;
+      if (state.squad.some(p => p.id === item.id)) {
+        showToast("Bu futbolchi allaqachon tarkibingizda bor.");
+        return;
+      }
+      if (state.coins < item.price) {
+        showToast(`Yetarli tanga yo‘q (${item.price} tanga kerak).`);
+        return;
+      }
+      state.coins -= item.price;
+      state.squad.push({
+        id: item.id,
+        name: item.name,
+        pos: item.pos,
+        ovr: item.ovr,
+        nation: item.nation
+      });
+      saveState();
+      showToast(`${item.name} jamoaga qo‘shildi!`);
+    }
+
+    function upgradeStadium() {
+      const cost = getStadiumUpgradeCost();
+      if (state.coins < cost) {
+        showToast(`Stadionni yangilash uchun ${cost} tanga kerak.`);
+        return;
+      }
+      state.coins -= cost;
+      state.stadiumLevel += 1;
+      saveState();
+      showToast(`Stadion ${state.stadiumLevel}-darajaga ko‘tarildi!`);
+    }
+
+    function startTournament() {
+      state.tournament = {
+        active: true,
+        step: 0,
+        finished: false
+      };
+      const firstOpp = TOURNAMENT_TEAMS[0];
+      document.getElementById("homeName").textContent = state.club;
+      document.getElementById("homeOvrLabel").textContent = `OVR ${getTeamOvr()}`;
+      document.getElementById("awayName").textContent = firstOpp.name;
+      document.getElementById("awayOvrLabel").textContent = `OVR ${firstOpp.ovr}`;
+      document.getElementById("homeScore").textContent = "-";
+      document.getElementById("awayScore").textContent = "-";
+      document.getElementById("matchLog").innerHTML =
+        `<div class="log-item">Turnir boshlandi! Birinchi raqib: <strong>${firstOpp.name}</strong>.</div>`;
+      saveState();
+    }
+
+    function playNextMatch() {
+      if (!state.tournament.active || state.tournament.finished) return;
+      const opp = TOURNAMENT_TEAMS[state.tournament.step];
+      const myOvr = getTeamOvr() + (state.stadiumLevel - 1);
+      const diff = myOvr - opp.ovr;
+
+      let homeGoals = Math.max(0, Math.round(1.5 + diff * 0.12 + (Math.random() * 2.2 - 0.8)));
+      let awayGoals = Math.max(0, Math.round(1.4 - diff * 0.1 + (Math.random() * 2.2 - 0.8)));
+
+      if (homeGoals === awayGoals) {
+        if (Math.random() + diff * 0.04 > 0.45) homeGoals += 1;
+        else awayGoals += 1;
+      }
+
+      const stadiumBonus = getStadiumBonus();
+      const won = homeGoals > awayGoals;
+      const earned = won ? opp.reward + stadiumBonus : Math.round(stadiumBonus * 0.5);
+
+      state.coins += earned;
+      document.getElementById("homeName").textContent = state.club;
+      document.getElementById("homeOvrLabel").textContent = `OVR ${getTeamOvr()}`;
+      document.getElementById("awayName").textContent = opp.name;
+      document.getElementById("awayOvrLabel").textContent = `OVR ${opp.ovr}`;
+      document.getElementById("homeScore").textContent = homeGoals;
+      document.getElementById("awayScore").textContent = awayGoals;
+
+      const logEl = document.getElementById("matchLog");
+      const entry = document.createElement("div");
+      entry.className = "log-item";
+
+      if (won) {
+        entry.innerHTML = `<strong>${opp.stage}:</strong> ${state.club} ${homeGoals}:${awayGoals} ${opp.name} — G‘alaba! (+${earned} tanga, stadion bonusi kirdi)`;
+        logEl.prepend(entry);
+
+        if (state.tournament.step === TOURNAMENT_TEAMS.length - 1) {
+          state.trophies += 1;
+          state.tournament.finished = true;
+          state.tournament.active = false;
+          const champEntry = document.createElement("div");
+          champEntry.className = "log-item";
+          champEntry.innerHTML = `<strong>CHEMPION!</strong> ${state.club} 2019 Cup kubogini qo‘lga kiritdi!`;
+          logEl.prepend(champEntry);
+          showToast("Tabriklaymiz! Turnir kubogi sizniki!");
+        } else {
+          state.tournament.step += 1;
+          showToast(`${opp.stage} muvaffaqiyatli o‘tildi!`);
+        }
+      } else {
+        entry.innerHTML = `<strong>${opp.stage}:</strong> ${state.club} ${homeGoals}:${awayGoals} ${opp.name} — Mag‘lubiyat. (+${earned} tanga)`;
+        logEl.prepend(entry);
+        state.tournament.finished = true;
+        state.tournament.active = false;
+        showToast("Turnir yakunlandi. Tarkibni kuchaytirib yana urinib ko‘r!");
+      }
+
+      saveState();
+    }
+
+    function renderAll() {
+      if (!state) return;
+
+      document.getElementById("authScreen").classList.add("hidden");
+      document.getElementById("gameScreen").classList.remove("hidden");
+      document.getElementById("resetBtn").classList.remove("hidden");
+
+      document.getElementById("headerClub").textContent = `${state.club} (${state.style})`;
+      document.getElementById("headerManager").textContent = `Menejer: ${state.manager}`;
+      document.getElementById("coinsDisplay").textContent = state.coins;
+      document.getElementById("teamOvrDisplay").textContent = getTeamOvr();
+      document.getElementById("stadiumLvDisplay").textContent = `${state.stadiumLevel}-lv`;
+      document.getElementById("trophiesDisplay").textContent = state.trophies;
+      document.getElementById("squadCount").textContent = state.squad.length;
+
+      // Tarkib
+      const squadGrid = document.getElementById("squadGrid");
+      squadGrid.innerHTML = "";
+      state.squad.forEach(p => {
+        const cost = (p.ovr - 75) * 18;
+        const card = document.createElement("div");
+        card.className = "player-card";
+        card.innerHTML = `
+          <div>
+            <div class="player-top">
+              <span class="pos">${p.pos} • ${p.nation}</span>
+              <span class="ovr">OVR ${p.ovr}</span>
+            </div>
+            <div style="font-weight:700;font-size:15px;margin-top:6px;">${p.name}</div>
+            <div class="meta">Kuchaytirish narxi: ${cost} tanga</div>
+          </div>
+          <button class="btn-accent" onclick="trainPlayer('${p.id}')">+1 Reyting (${cost})</button>
+        `;
+        squadGrid.appendChild(card);
+      });
+
+      // Bozorni chizish
+      const marketGrid = document.getElementById("marketGrid");
+      marketGrid.innerHTML = "";
+      MARKET_PLAYERS.forEach(m => {
+        const owned = state.squad.some(p => p.id === m.id);
+        const card = document.createElement("div");
+        card.className = "player-card";
+        card.innerHTML = `
+          <div>
+            <div class="player-top">
+              <span class="pos">${m.pos} • ${m.nation}</span>
+              <span class="ovr">OVR ${m.ovr}</span>
+            </div>
+            <div style="font-weight:700;font-size:15px;margin-top:6px;">${m.name}</div>
+            <div class="meta">Transfer narxi: ${m.price} tanga</div>
+          </div>
+          <button class="${owned ? "btn-ghost" : "btn-gold"}" ${owned ? "disabled" : ""} onclick="buyPlayer('${m.id}')">
+            ${owned ? "Jamoaga olingan" : `Sotib olish (${m.price})`}
+          </button>
+        `;
+        marketGrid.appendChild(card);
+      });
+
+      // Stadion
+      const cap = 15000 + (state.stadiumLevel - 1) * 12000;
+      const bonus = getStadiumBonus();
+      const upgCost = getStadiumUpgradeCost();
+      document.getElementById("stadiumTitle").textContent = `${state.stadiumLevel}-darajali Arena`;
+      document.getElementById("stadiumCapacityText").textContent =
+        `Sig‘im: ${cap.toLocaleString()} tomoshabin • O‘yin bonusi: +${bonus} tanga`;
+      document.getElementById("upgradeStadiumBtn").textContent =
+        `Stadionni yangilash (${upgCost} tanga)`;
+
+      // Turnir holati
+      const stageLabel = state.tournament.active
+        ? TOURNAMENT_TEAMS[state.tournament.step].stage
+        : state.tournament.finished
+          ? "Yakunlangan"
+          : "Boshlanmagan";
+      document.getElementById("tourStageText").textContent = stageLabel;
+      document.getElementById("playMatchBtn").classList.toggle("hidden", !state.tournament.active);
+    }
+
+    loadState();
+    if (state) renderAll();
+  </script>
+</body>
+</html>
