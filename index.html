@@ -2,1306 +2,1041 @@
 <html lang="uz">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DLS 19 — Gareth Bale & Klub</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MOURINHO WORLD MANAGER — DLS Style</title>
   <style>
-    :root {
-      --navy-dark: #07192f;
-      --navy-mid: #0d2e54;
-      --blue-bar: #165696;
-      --blue-bright: #2478cc;
-      --yellow: #ffd000;
-      --yellow-deep: #e0a800;
-      --green-pitch: #1c7c3b;
-      --green-dark: #13592a;
-      --white: #ffffff;
-      --soft: #c9ddf2;
-      --line: rgba(255, 255, 255, 0.2);
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; user-select: none; }
+    html, body { width: 100%; min-height: 100dvh; background: #040914; color: #f8fafc; overflow-x: hidden; }
+    .hidden { display: none !important; }
+
+    /* Landshaft (yotqizib o'ynash) ogohlantirishi faqat juda tor ekranda */
+    .rotate-hint {
+      display: none; position: fixed; inset: 0; z-index: 99;
+      background: rgba(4, 9, 20, 0.96); color: #fff;
+      align-items: center; justify-content: center; text-align: center; padding: 24px;
+    }
+    @media (orientation: portrait) and (max-width: 720px) {
+      .rotate-hint { display: flex; }
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    .shell { max-width: 1240px; margin: 0 auto; padding: 8px 12px; display: flex; flex-direction: column; gap: 8px; }
+
+    /* 1. JOSE MOURINHO KIRISH EKRANI */
+    .intro-screen {
+      min-height: calc(100dvh - 16px);
+      display: grid; grid-template-columns: 340px 1fr; gap: 14px; align-items: center;
+      background: radial-gradient(circle at 20% 25%, rgba(234, 179, 8, 0.18), rgba(10, 18, 36, 0.96) 60%);
+      border: 1px solid rgba(255,255,255,0.14); border-radius: 22px; padding: 14px;
+    }
+    .mourinho-card {
+      background: linear-gradient(180deg, #172554, #0f172a);
+      border: 1.5px solid rgba(250, 204, 21, 0.45);
+      border-radius: 18px; padding: 10px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .mourinho-card img {
+      width: 100%; height: 220px; object-fit: cover; border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.18); background: #0f172a;
+    }
+    .quote-box { font-size: 12px; color: #fde047; font-style: italic; text-align: center; }
+
+    .intro-right { display: flex; flex-direction: column; gap: 10px; }
+    .intro-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .tag-gold { background: rgba(250, 204, 21, 0.16); border: 1px solid #facc15; color: #fde047; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+    .intro-right h1 { font-size: 24px; line-height: 1.15; }
+    .intro-right p { font-size: 12px; color: #cbd5e1; }
+
+    .club-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px;
+      max-height: 215px; overflow-y: auto; padding-right: 2px;
+    }
+    .club-tile {
+      background: rgba(15, 23, 42, 0.9); border: 1.5px solid rgba(255,255,255,0.12);
+      border-radius: 12px; padding: 7px 8px; cursor: pointer;
+      display: flex; align-items: center; gap: 7px; font-size: 11px;
+    }
+    .club-tile.active { border-color: #38bdf8; background: rgba(2, 132, 199, 0.25); }
+    .club-tile strong { display: block; font-size: 11.5px; }
+    .club-tile span { color: #94a3b8; font-size: 10px; }
+
+    .dls-enter-btn {
+      background: linear-gradient(135deg, #eab308, #ca8a04);
+      color: #090d16; border: none; border-radius: 14px;
+      padding: 12px 18px; font-size: 15px; font-weight: 900; cursor: pointer;
+      letter-spacing: 0.4px;
     }
 
-    body {
-      min-height: 100vh;
-      background:
-        linear-gradient(125deg, rgba(22, 86, 150, 0.45) 0%, rgba(7, 25, 47, 0.96) 55%),
-        repeating-linear-gradient(
-          -45deg,
-          rgba(255, 208, 0, 0.05) 0px,
-          rgba(255, 208, 0, 0.05) 18px,
-          transparent 18px,
-          transparent 36px
-        ),
-        var(--navy-dark);
-      color: var(--white);
-      padding-bottom: 44px;
+    /* 2. DLS USLUBIDAGI ASOSIY MENYU */
+    .dls-top {
+      background: linear-gradient(90deg, #0f172a, #172554, #0f172a);
+      border: 1px solid rgba(255,255,255,0.14); border-radius: 14px;
+      padding: 8px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .dls-brand { display: flex; align-items: center; gap: 8px; }
+    .dls-brand h2 { font-size: 15px; color: #fde047; }
+    .dls-brand small { font-size: 11px; color: #cbd5e1; display: block; }
+    .hud-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: 11px; font-weight: 700; }
+    .pill { background: rgba(15,23,42,0.85); border: 1px solid rgba(255,255,255,0.14); padding: 4px 9px; border-radius: 999px; }
+
+    .dls-nav {
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px;
+    }
+    .nav-tile {
+      background: linear-gradient(180deg, #1e293b, #0f172a);
+      border: 1.5px solid rgba(255,255,255,0.14); border-radius: 12px;
+      padding: 8px 6px; color: #e2e8f0; font-size: 11.5px; font-weight: 800;
+      cursor: pointer; text-align: center;
+    }
+    .nav-tile.active {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      border-color: #93c5fd; color: #fff;
     }
 
-    /* YUQORI DLS USLUBIDAGI PANEL */
-    .top-strip {
-      background: linear-gradient(90deg, var(--blue-bar), var(--navy-mid));
-      border-bottom: 2px solid var(--yellow);
-      padding: 10px 14px;
-      position: sticky;
-      top: 0;
-      z-index: 30;
+    .panel {
+      background: rgba(15, 23, 42, 0.94); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px; padding: 10px 12px;
+      display: flex; flex-direction: column; gap: 8px;
     }
 
-    .top-inner {
-      max-width: 1160px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
+    /* Landshaft o'yin va tahlil ko'rinishi */
+    .match-landscape { display: grid; grid-template-columns: 1.35fr 1fr; gap: 10px; align-items: start; }
+    .scoreboard-strip {
+      background: #090d16; border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 12px; padding: 8px 12px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .sb-team { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 800; }
+    .sb-mid { text-align: center; }
+    .sb-score { font-size: 22px; font-weight: 900; color: #4ade80; }
+    .sb-min { font-size: 11px; color: #fde047; font-weight: 700; }
+
+    #livePitch { width: 100%; height: 210px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.16); display: block; }
+
+    .tactic-pitch {
+      position: relative; width: 100%; height: 295px;
+      background: repeating-linear-gradient(90deg, #15803d 0px, #15803d 10%, #166534 10%, #166534 20%);
+      border: 2px solid rgba(255,255,255,0.82); border-radius: 14px; overflow: hidden;
+    }
+    .pitch-line-mid { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: rgba(255,255,255,0.65); }
+    .pitch-circle { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; transform: translate(-50%,-50%); border: 2px solid rgba(255,255,255,0.65); border-radius: 50%; }
+    .pos-node {
+      position: absolute; transform: translate(-50%, -50%);
+      background: rgba(15, 23, 42, 0.92); border: 2px solid #38bdf8;
+      border-radius: 10px; padding: 3px 6px; text-align: center; cursor: pointer;
+      min-width: 64px; z-index: 2;
+    }
+    .pos-node strong { display: block; font-size: 10px; color: #fff; white-space: nowrap; }
+    .pos-node span { font-size: 9px; color: #fde047; font-weight: 800; }
+
+    .tactic-split { display: grid; grid-template-columns: 1.25fr 1fr; gap: 10px; align-items: start; }
+    .roster-scroll { max-height: 295px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; }
+    .r-row {
+      background: #1e293b; border-radius: 9px; padding: 6px 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 11px;
     }
 
-    .dls-logo {
-      background: var(--yellow);
-      color: var(--navy-dark);
-      font-weight: 900;
-      font-size: 13px;
-      padding: 5px 10px;
-      border-radius: 6px;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
+    .btn {
+      background: #1e293b; color: #f8fafc; border: 1px solid rgba(255,255,255,0.16);
+      padding: 6px 10px; border-radius: 9px; font-size: 11px; font-weight: 700; cursor: pointer;
     }
+    .btn.primary { background: linear-gradient(135deg, #16a34a, #15803d); border-color: #4ade80; color: #fff; }
+    .btn.active { background: #2563eb; border-color: #93c5fd; color: #fff; }
+    .btn.gold { background: #eab308; border-color: #fde047; color: #090d16; font-weight: 800; }
 
-    .hud-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .s-card { background: #1e293b; border-radius: 10px; padding: 7px 9px; font-size: 11px; }
+    .bar { height: 6px; background: #090d16; border-radius: 999px; overflow: hidden; display: flex; margin-top: 4px; }
+    .bar-h { background: #3b82f6; }
+    .bar-a { background: #ef4444; }
 
-    .hud-box {
-      background: rgba(5, 18, 34, 0.72);
-      border: 1px solid var(--line);
-      padding: 5px 11px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 700;
-    }
+    .log-box { max-height: 110px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; font-size: 11px; }
+    .log-line { background: #1e293b; padding: 5px 8px; border-radius: 7px; }
+    .log-goal { border-left: 3px solid #4ade80; background: rgba(22,163,74,0.2); font-weight: 700; }
 
-    .hud-box span {
-      color: var(--yellow);
-      font-weight: 900;
-    }
-
-    button {
-      cursor: pointer;
-      border: none;
-      border-radius: 7px;
-      padding: 9px 14px;
-      font-weight: 800;
-      font-size: 13px;
-      transition: transform 0.1s ease, filter 0.15s ease;
-    }
-
-    button:active {
-      transform: scale(0.97);
-    }
-
-    button:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .btn-yellow {
-      background: linear-gradient(180deg, var(--yellow), var(--yellow-deep));
-      color: var(--navy-dark);
-      text-transform: uppercase;
-    }
-
-    .btn-blue {
-      background: linear-gradient(180deg, var(--blue-bright), var(--blue-bar));
-      color: var(--white);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-    }
-
-    .btn-dark {
-      background: rgba(6, 20, 38, 0.85);
-      color: var(--white);
-      border: 1px solid var(--line);
-    }
-
-    /* KIRISH EKRANI — GARETH BALE 2019 */
-    .wrap {
-      max-width: 1160px;
-      margin: 18px auto;
-      padding: 0 14px;
-    }
-
-    .intro-card {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 18px;
-      background: linear-gradient(135deg, rgba(16, 54, 94, 0.96), rgba(7, 23, 43, 0.98));
-      border: 2px solid var(--yellow);
-      border-radius: 14px;
-      padding: 18px;
-      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.5);
-      overflow: hidden;
-    }
-
-    @media (max-width: 820px) {
-      .intro-card {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .banner-tag {
-      display: inline-block;
-      background: var(--yellow);
-      color: var(--navy-dark);
-      font-weight: 900;
-      font-size: 11px;
-      padding: 4px 10px;
-      border-radius: 4px;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-
-    .intro-title {
-      font-size: clamp(26px, 4.5vw, 40px);
-      font-weight: 900;
-      line-height: 1.06;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-
-    .intro-title em {
-      font-style: normal;
-      color: var(--yellow);
-      display: block;
-    }
-
-    .intro-text {
-      color: var(--soft);
-      font-size: 13px;
-      line-height: 1.5;
-      margin-bottom: 12px;
-    }
-
-    .mode-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .mode-tile {
-      background: var(--blue-bar);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      border-radius: 8px;
-      padding: 9px 8px;
-      text-align: center;
-    }
-
-    .mode-tile strong {
-      display: block;
-      font-size: 12px;
-      color: var(--yellow);
-      text-transform: uppercase;
-    }
-
-    .mode-tile small {
-      font-size: 11px;
-      color: var(--white);
-    }
-
-    label {
-      display: block;
-      font-size: 12px;
-      color: var(--soft);
-      margin-top: 9px;
-      margin-bottom: 4px;
-      font-weight: 700;
-    }
-
-    input, select {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 7px;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      background: #051324;
-      color: var(--white);
-      font-size: 14px;
-    }
-
-    .bale-poster {
-      position: relative;
-      border-radius: 12px;
-      min-height: 320px;
-      background:
-        linear-gradient(135deg, var(--yellow) 0%, var(--yellow) 16%, var(--blue-bright) 16%, var(--navy-mid) 100%);
-      border: 2px solid rgba(255, 255, 255, 0.25);
-      overflow: hidden;
-      display: flex;
-      align-items: flex-end;
-    }
-
-    .bale-poster img {
-      width: 100%;
-      height: 100%;
-      min-height: 320px;
-      object-fit: cover;
-      object-position: top center;
-      display: block;
-    }
-
-    .bale-backup {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 18px;
-      background: linear-gradient(145deg, #1b65b0, #081e38);
-    }
-
-    .bale-footer {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      padding: 24px 14px 12px;
-      background: linear-gradient(180deg, transparent 0%, rgba(4, 15, 29, 0.92) 45%, rgba(4, 15, 29, 0.98) 100%);
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-    }
-
-    /* ASOSIY MENYU TUGMALARI */
-    .menu-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .menu-btn {
-      background: var(--blue-bar);
-      color: var(--white);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      text-transform: uppercase;
-      font-size: 12px;
-      padding: 10px 14px;
-    }
-
-    .menu-btn.active {
-      background: var(--yellow);
-      color: var(--navy-dark);
-      border-color: var(--yellow);
-    }
-
-    .section-box {
-      background: rgba(11, 37, 68, 0.94);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 16px;
-    }
-
-    /* YASHIL MAYDONDA TARKIB DIZILISHI */
-    .formation-pitch {
-      background:
-        repeating-linear-gradient(
-          90deg,
-          var(--green-pitch) 0px,
-          var(--green-pitch) 56px,
-          var(--green-dark) 56px,
-          var(--green-dark) 112px
-        );
-      border: 3px solid rgba(255, 255, 255, 0.85);
-      border-radius: 12px;
-      padding: 14px;
-      margin-top: 12px;
-    }
-
-    .pitch-lines {
-      border: 2px solid rgba(255, 255, 255, 0.55);
-      border-radius: 8px;
-      padding: 12px;
-    }
-
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
-      gap: 12px;
-      margin-top: 12px;
-    }
-
-    /* DLS 19 USLUBIDAGI FUTBOLCHI KARTOCHKASI */
-    .dls-card {
-      background: linear-gradient(180deg, #16497d 0%, #0b2645 100%);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      border-radius: 10px;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 9px;
-    }
-
-    .dls-card-top {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .face-box {
-      width: 62px;
-      height: 62px;
-      border-radius: 8px;
-      overflow: hidden;
-      border: 2px solid var(--yellow);
-      background: #07192f;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      color: var(--yellow);
-      flex-shrink: 0;
-    }
-
-    .face-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-      display: block;
-    }
-
-    .rating-pill {
-      background: var(--yellow);
-      color: var(--navy-dark);
-      font-weight: 900;
-      font-size: 12px;
-      padding: 2px 7px;
-      border-radius: 4px;
-      display: inline-block;
-    }
-
-    .pos-tag {
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--yellow);
-      margin-left: 4px;
-    }
-
-    .stats-mini {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 4px;
-      background: rgba(4, 15, 29, 0.72);
-      border-radius: 6px;
-      padding: 6px;
-      font-size: 11px;
-      text-align: center;
-    }
-
-    .stats-mini b {
-      color: var(--yellow);
-      display: block;
-      font-size: 12px;
-    }
-
-    .filter-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 10px;
-    }
-
-    .chip {
-      background: #071b33;
-      color: var(--soft);
-      border: 1px solid var(--line);
-      padding: 6px 11px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    .chip.active {
-      background: var(--yellow);
-      color: var(--navy-dark);
-      border-color: var(--yellow);
-    }
-
-    /* STADION */
-    .stadium-card {
-      background: linear-gradient(180deg, #176934 0%, #0d3d1e 100%);
-      border: 2px solid rgba(255, 255, 255, 0.35);
-      border-radius: 12px;
-      padding: 18px;
-      text-align: center;
-      margin-top: 12px;
-    }
-
-    /* TURNIR VA JONLI MAYDON */
-    .match-shell {
-      background: #051324;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 14px;
-      margin-top: 12px;
-    }
-
-    .score-banner {
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      background: linear-gradient(90deg, var(--blue-bar), var(--navy-mid), var(--blue-bar));
-      border: 1px solid var(--yellow);
-      border-radius: 8px;
-      padding: 10px;
-      margin-bottom: 12px;
-      text-align: center;
-    }
-
-    .score-digits {
-      font-size: 28px;
-      font-weight: 900;
-      color: var(--yellow);
-    }
-
-    canvas#gameCanvas {
-      width: 100%;
-      max-width: 940px;
-      height: auto;
-      display: block;
-      margin: 0 auto 12px;
-      border-radius: 10px;
-      border: 2px solid rgba(255, 255, 255, 0.45);
-      background: #177036;
-      touch-action: none;
-    }
-
-    .pad-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .pad-btns {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .feed-list {
-      max-height: 165px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 12px;
-    }
-
-    .feed-row {
-      background: var(--navy-mid);
-      padding: 7px 11px;
-      border-radius: 6px;
-      border-left: 3px solid var(--yellow);
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 16px;
-      right: 16px;
-      background: var(--navy-mid);
-      border: 2px solid var(--yellow);
-      color: var(--white);
-      padding: 11px 15px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 700;
-      z-index: 60;
-    }
+    table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+    th, td { padding: 6px 5px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { color: #94a3b8; }
+    td:first-child, th:first-child { text-align: left; }
+    .hl-row { background: rgba(56, 189, 248, 0.16); font-weight: 700; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   </style>
 </head>
 <body>
-  <!-- YUQORI PANEL -->
-  <header class="top-strip">
-    <div class="top-inner">
-      <div style="display:flex;align-items:center;gap:10px;">
-        <span class="dls-logo">DLS 19</span>
-        <div>
-          <div id="topClub" style="font-weight:900;font-size:14px;">Dream League Soccer 2019</div>
-          <div id="topManager" style="font-size:11px;color:var(--soft);">Akkaunt yaratilmagan</div>
-        </div>
-      </div>
-
-      <div class="hud-pills">
-        <div class="hud-box">Tanga: <span id="hudCoins">0</span></div>
-        <div class="hud-box">Reyting: <span id="hudOvr">0</span></div>
-        <div class="hud-box">Stadion: <span id="hudStad">1-lv</span></div>
-        <div class="hud-box">Kubok: <span id="hudCup">0</span></div>
-        <button class="btn-dark hidden" id="resetBtn" onclick="resetSave()">Akkauntni tiklash</button>
-      </div>
+  <div class="rotate-hint">
+    <div>
+      <h2>Telefonni yonbosh (landshaft) holatga burang</h2>
+      <p style="margin-top:8px;color:#94a3b8;font-size:13px;">Bu o‘yin telefonni yotqizib o‘ynashga mo‘ljallangan.</p>
     </div>
-  </header>
+  </div>
 
-  <!-- 1. KIRISH EKRANI (GARETH BALE MUQOVASI) -->
-  <section class="wrap" id="introScreen">
-    <div class="intro-card">
-      <div>
-        <span class="banner-tag">Dream League Soccer 2019</span>
-        <h1 class="intro-title">GARETH BALE <em>2019 EDITION</em></h1>
-        <p class="intro-text">
-          O‘sha davr futbol muhitiga qayt. Klub akkauntingni och, 2019-yil yulduzlarini
-          yig‘ va kuchaytir, stadion qur hamda turnirlarda g‘olib chiq.
-        </p>
-
-        <div class="mode-strip">
-          <div class="mode-tile">
-            <strong>Karyera</strong>
-            <small>Klub va tarkib</small>
-          </div>
-          <div class="mode-tile">
-            <strong>Transfer</strong>
-            <small>2019 yulduzlari</small>
-          </div>
-          <div class="mode-tile">
-            <strong>Turnirlar</strong>
-            <small>Kubok bahslari</small>
-          </div>
-        </div>
-
-        <label for="inpManager">Menejer isming</label>
-        <input id="inpManager" type="text" placeholder="Masalan: Azizbek" maxlength="24" />
-
-        <label for="inpClub">Klub nomi</label>
-        <input id="inpClub" type="text" placeholder="Masalan: Real Galacticos 19" maxlength="28" />
-
-        <label for="inpFormation">Taktik sxema</label>
-        <select id="inpFormation">
-          <option value="4-3-3 Hujumkor">4-3-3 Hujumkor</option>
-          <option value="4-4-2 Klassik">4-4-2 Klassik</option>
-          <option value="5-3-2 Qarshi hujum">5-3-2 Qarshi hujum</option>
-        </select>
-
-        <button class="btn-yellow" style="width:100%;margin-top:14px;padding:12px;font-size:14px;" onclick="startCareer()">
-          O‘yinga kirish
-        </button>
-      </div>
-
-      <div class="bale-poster">
+  <div class="shell">
+    <!-- 1. JOSE MOURINHO KIRISH EKRANI -->
+    <section class="intro-screen" id="introScreen">
+      <div class="mourinho-card">
         <img
-          id="baleCoverImg"
-          src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Gareth_Bale_2018.jpg/440px-Gareth_Bale_2018.jpg"
-          alt="Gareth Bale 2019"
-          onerror="onBaleImgFail(this)"
+          id="mourinhoImg"
+          src="https://images2.minutemediacdn.com/image/upload/c_crop,x_60,y_39,w_1571,h_883/c_fill,w_720,ar_16:9,f_auto,q_auto,g_auto/images/voltaxMediaLibrary/mmsport/si/01kj7sn8dz6w9gfx994n.jpg"
+          alt="José Mourinho"
         />
-        <div class="bale-backup hidden" id="baleBackup">
-          <div style="font-size:40px;font-weight:900;color:var(--yellow);">GB 11</div>
-          <div style="font-size:18px;font-weight:900;margin-top:6px;">GARETH BALE</div>
-          <div style="font-size:12px;color:var(--soft);margin-top:4px;">2019 Classic Cover</div>
+        <strong style="font-size:14px;text-align:center;">JOSÉ MOURINHO — SPECIAL ONE</strong>
+        <div class="quote-box">“Futbol — tafsilotlar, taktika va g‘alaba istagi.”</div>
+      </div>
+
+      <div class="intro-right">
+        <div class="intro-top">
+          <span class="tag-gold">12 KLUB • 11+8 TARKIB • LIGA &amp; UCL</span>
+          <button class="btn" id="introSoundBtn">Ovoz: Yoniq</button>
         </div>
-        <div class="bale-footer">
+        <h1>Mourinho World Football Manager</h1>
+        <p>Klubingizni tanlang — har bir jamoada <b>11 asosiy + 8 zaxira</b> (19 o‘yinchi) bor. Taktikada o‘yinchilar o‘z pozitsiyasida turadi.</p>
+        <div class="club-grid" id="introClubGrid"></div>
+        <button class="dls-enter-btn" id="enterMenuBtn">DLS MENYUGA KIRISH →</button>
+      </div>
+    </section>
+
+    <!-- 2. ASOSIY DLS MENYU VA BO'LIMLAR -->
+    <main class="hidden" id="gameMain">
+      <div class="dls-top">
+        <div class="dls-brand">
+          <div id="hudClubLogo"></div>
           <div>
-            <div style="font-size:11px;color:var(--yellow);font-weight:800;">2019 COVER STAR • RW</div>
-            <div style="font-size:19px;font-weight:900;">GARETH BALE</div>
+            <h2 id="hudClubName">Klub</h2>
+            <small id="hudLeagueInfo">Liga • 11 Asosiy / 8 Zaxira</small>
           </div>
-          <div class="rating-pill" style="font-size:15px;padding:5px 10px;">89</div>
+        </div>
+        <div class="hud-row">
+          <span class="pill" id="hudBudget">$0</span>
+          <span class="pill" id="hudOvr">OVR 0</span>
+          <button class="btn" id="backIntroBtn">Mourinho ekran</button>
+          <button class="btn" id="hudSoundBtn">Ovoz: Yoniq</button>
+          <button class="btn" id="resetAllBtn">Qayta</button>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- 2. ASOSIY O'YIN EKRANLARI -->
-  <main class="wrap hidden" id="gameMain">
-    <nav class="menu-bar">
-      <button class="menu-btn active" data-tab="squad" onclick="switchTab('squad')">Tarkib &amp; Kuchaytirish</button>
-      <button class="menu-btn" data-tab="transfers" onclick="switchTab('transfers')">Transferlar</button>
-      <button class="menu-btn" data-tab="stadium" onclick="switchTab('stadium')">Stadion</button>
-      <button class="menu-btn" data-tab="match" onclick="switchTab('match')">Turnir &amp; O‘yin</button>
-    </nav>
-
-    <!-- TARKIB -->
-    <section id="tab-squad" class="section-box">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-        <div>
-          <h2 style="font-size:18px;text-transform:uppercase;">Mening tarkibim</h2>
-          <p style="font-size:12px;color:var(--soft);">Futbolchilarni kuchaytirib, jamoa reytingini oshir.</p>
-        </div>
-        <div class="hud-box">Futbolchilar: <span id="squadCount">0</span></div>
+      <div class="dls-nav">
+        <button class="nav-tile active" data-view="play">O‘YIN &amp; TAHLIL</button>
+        <button class="nav-tile" data-view="tactics">TAKTIKA (11+8)</button>
+        <button class="nav-tile" data-view="leagues">LIGALAR</button>
+        <button class="nav-tile" data-view="ucl">CHEM. LIGASI</button>
+        <button class="nav-tile" data-view="transfer">TRANSFER</button>
+        <button class="nav-tile" data-view="club">KLUB &amp; TARKIB</button>
       </div>
 
-      <div class="formation-pitch">
-        <div class="pitch-lines">
-          <div style="font-size:12px;font-weight:800;text-transform:uppercase;margin-bottom:6px;">
-            Sxema: <span id="formationLabel" style="color:var(--yellow);">4-3-3</span>
+      <!-- VIEW 1: JONLI O'YIN VA TAHLIL -->
+      <section class="panel" id="view-play">
+        <div class="match-landscape">
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div class="scoreboard-strip">
+              <div class="sb-team">
+                <span id="mHomeLogo"></span>
+                <span id="mHomeName">Uy</span>
+              </div>
+              <div class="sb-mid">
+                <div class="sb-score" id="mScore">0 : 0</div>
+                <div class="sb-min" id="mMin">0' • Tayyor</div>
+              </div>
+              <div class="sb-team">
+                <span id="mAwayName">Mehmon</span>
+                <span id="mAwayLogo"></span>
+              </div>
+            </div>
+            <canvas id="livePitch" width="640" height="240"></canvas>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn primary" id="startLiveBtn" style="flex:1;">O‘yinni boshlash (90')</button>
+              <button class="btn active" id="modeLeagueBtn">Milliy Liga</button>
+              <button class="btn" id="modeUclBtn">Chempionlar Ligasi</button>
+              <button class="btn gold" id="cycleTacBtn">4-3-3 Hujum</button>
+            </div>
           </div>
-          <div class="cards-grid" id="squadCards"></div>
-        </div>
-      </div>
-    </section>
 
-    <!-- TRANSFERLAR -->
-    <section id="tab-transfers" class="section-box hidden">
-      <h2 style="font-size:18px;text-transform:uppercase;">2019 Transfer Bozori</h2>
-      <p style="font-size:12px;color:var(--soft);">O‘sha davr yulduzlarini sotib olib, klubingni kuchaytir.</p>
-
-      <div class="filter-chips" id="filterChips">
-        <button class="chip active" data-grp="ALL" onclick="filterMarket('ALL')">Hammasi</button>
-        <button class="chip" data-grp="FWD" onclick="filterMarket('FWD')">Hujum (FWD)</button>
-        <button class="chip" data-grp="MID" onclick="filterMarket('MID')">Markaz (MID)</button>
-        <button class="chip" data-grp="DEF" onclick="filterMarket('DEF')">Himoya &amp; GK</button>
-      </div>
-
-      <div class="cards-grid" id="marketCards"></div>
-    </section>
-
-    <!-- STADION -->
-    <section id="tab-stadium" class="section-box hidden">
-      <h2 style="font-size:18px;text-transform:uppercase;">Stadion Qurilishi</h2>
-      <p style="font-size:12px;color:var(--soft);">Stadionni yangila — tomoshabinlar sig‘imi va har o‘yindan tushadigan tanga ko‘payadi.</p>
-
-      <div class="stadium-card">
-        <div id="stadName" style="font-size:20px;font-weight:900;">1-darajali Stadion</div>
-        <div id="stadDesc" style="font-size:13px;color:var(--soft);margin:8px 0 14px;">
-          Sig‘im: 18,000 • O‘yin bonusi: +150 tanga
-        </div>
-        <button class="btn-yellow" id="stadBtn" onclick="buildStadium()">Stadionni qurish</button>
-      </div>
-    </section>
-
-    <!-- TURNIR VA JONLI MAYDON -->
-    <section id="tab-match" class="section-box hidden">
-      <h2 style="font-size:18px;text-transform:uppercase;">2019 Kubok Turniri</h2>
-      <p style="font-size:12px;color:var(--soft);margin-bottom:10px;">
-        Chorak final → Yarim final → Final. Klaviatura (WASD / Strelochka + Space/E/Shift) yoki ekrandagi tugmalar bilan boshqar.
-      </p>
-
-      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-        <button class="btn-blue" onclick="initCup()">Turnirni boshlash</button>
-        <button class="btn-yellow" id="kickoffBtn" onclick="startMatch()" disabled>Maydonga chiqish (60s)</button>
-        <div class="hud-box">Bosqich: <span id="cupStage">Boshlanmagan</span></div>
-        <div class="hud-box">Vaqt: <span id="matchTimer">60s</span></div>
-      </div>
-
-      <div class="match-shell">
-        <div class="score-banner">
-          <div>
-            <div id="homeClubTitle" style="font-weight:900;font-size:14px;">Mening klubim</div>
-            <div id="homeClubOvr" style="font-size:11px;color:var(--soft);">OVR --</div>
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            <div class="stats-grid">
+              <div class="s-card">
+                <div style="display:flex;justify-content:space-between;"><span>Egalik</span><strong id="stPoss">50% - 50%</strong></div>
+                <div class="bar"><div class="bar-h" id="barH" style="width:50%;"></div><div class="bar-a" id="barA" style="width:50%;"></div></div>
+              </div>
+              <div class="s-card">
+                <div style="display:flex;justify-content:space-between;"><span>Zarba (Aniq)</span><strong id="stShots">0(0) - 0(0)</strong></div>
+                <div style="color:#94a3b8;font-size:10px;margin-top:3px;" id="stXg">xG: 0.00 - 0.00</div>
+              </div>
+              <div class="s-card">
+                <div style="display:flex;justify-content:space-between;"><span>Xavfli hujum</span><strong id="stDang">0 - 0</strong></div>
+                <div style="color:#94a3b8;font-size:10px;margin-top:3px;" id="stStatus">Holat: Tayyor</div>
+              </div>
+              <div class="s-card">
+                <div style="display:flex;justify-content:space-between;"><span>Tur</span><strong id="stRound">1-tur</strong></div>
+                <div style="color:#4ade80;font-size:10px;margin-top:3px;" id="stPrize">Mukofot: $25,000</div>
+              </div>
+            </div>
+            <div class="log-box" id="matchLog">
+              <div class="log-line">Mourinho boshqaruvida o‘yin tayyor. “O‘yinni boshlash” tugmasini bosing.</div>
+            </div>
           </div>
-          <div class="score-digits">
-            <span id="gHome">0</span> : <span id="gAway">0</span>
+        </div>
+      </section>
+
+      <!-- VIEW 2: TAKTIKA (11 ASOSIY O'Z POZITSIYASIDA + 8 ZAXIRA) -->
+      <section class="panel hidden" id="view-tactics">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong style="font-size:13px;">Taktika maydoni — Har bir o‘yinchi o‘z pozitsiyasida (11 ta)</strong>
+          <div style="display:flex;gap:6px;" id="formationBtns"></div>
+        </div>
+        <div class="tactic-split">
+          <div class="tactic-pitch" id="tacticField">
+            <div class="pitch-line-mid"></div>
+            <div class="pitch-circle"></div>
           </div>
           <div>
-            <div id="awayClubTitle" style="font-weight:900;font-size:14px;">Raqib klub</div>
-            <div id="awayClubOvr" style="font-size:11px;color:var(--soft);">OVR --</div>
+            <strong style="font-size:12px;color:#fde047;display:block;margin-bottom:5px;">Zaxira o‘yinchilar (8 ta) — ustiga bosib almashtiring</strong>
+            <div class="roster-scroll" id="benchList"></div>
           </div>
         </div>
+      </section>
 
-        <canvas id="gameCanvas" width="920" height="490"></canvas>
-
-        <div class="pad-bar">
-          <div class="pad-btns">
-            <button class="btn-dark" onmousedown="setKey('up',true)" onmouseup="setKey('up',false)" ontouchstart="setKey('up',true)" ontouchend="setKey('up',false)">Yuqori</button>
-            <button class="btn-dark" onmousedown="setKey('down',true)" onmouseup="setKey('down',false)" ontouchstart="setKey('down',true)" ontouchend="setKey('down',false)">Past</button>
-            <button class="btn-dark" onmousedown="setKey('left',true)" onmouseup="setKey('left',false)" ontouchstart="setKey('left',true)" ontouchend="setKey('left',false)">Chap</button>
-            <button class="btn-dark" onmousedown="setKey('right',true)" onmouseup="setKey('right',false)" ontouchstart="setKey('right',true)" ontouchend="setKey('right',false)">O‘ng</button>
-          </div>
-          <div class="pad-btns">
-            <button class="btn-blue" onclick="actionPass()">Pas (E)</button>
-            <button class="btn-yellow" onclick="actionShoot()">Zarba (Space)</button>
-            <button class="btn-dark" onmousedown="sprintOn=true" onmouseup="sprintOn=false" ontouchstart="sprintOn=true" ontouchend="sprintOn=false">Sprint</button>
-          </div>
+      <!-- VIEW 3: LIGALAR (PREMYER LIGA, LA LIGA, SERIYA A) -->
+      <section class="panel hidden" id="view-leagues">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong style="font-size:13px;">Ichki Chempionatlar</strong>
+          <div style="display:flex;gap:6px;" id="leagueFilterBtns"></div>
         </div>
-
-        <div class="feed-list" id="matchFeed">
-          <div class="feed-row">Turnirni boshlab, "Maydonga chiqish" tugmasini bos.</div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr><th># Klub</th><th>Liga</th><th>O</th><th>G‘</th><th>D</th><th>M</th><th>TF</th><th>Och</th></tr>
+            </thead>
+            <tbody id="leagueTableBody"></tbody>
+          </table>
         </div>
-      </div>
-    </section>
-  </main>
+      </section>
 
-  <div class="toast hidden" id="toast"></div>
+      <!-- VIEW 4: CHEMPIONLAR LIGASI -->
+      <section class="panel hidden" id="view-ucl">
+        <strong style="font-size:13px;">UEFA Chempionlar Ligasi — Jadval</strong>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr><th># Klub</th><th>O</th><th>G‘</th><th>D</th><th>M</th><th>TF</th><th>Och</th></tr>
+            </thead>
+            <tbody id="uclTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- VIEW 5: TRANSFER BOZORI -->
+      <section class="panel hidden" id="view-transfer">
+        <strong style="font-size:13px;">Transfer Bozori (Yangi o‘yinchi zaxiraga qo‘shiladi)</strong>
+        <div class="grid-2" id="transferGrid"></div>
+      </section>
+
+      <!-- VIEW 6: TO'LIQ 19 O'YINCHILIK TARKIB -->
+      <section class="panel hidden" id="view-club">
+        <strong style="font-size:13px;" id="fullSquadTitle">Jamoa tarkibi (11 Asosiy + 8 Zaxira)</strong>
+        <div class="grid-2" id="fullSquadGrid"></div>
+      </section>
+    </main>
+  </div>
 
   <script>
-    const STORAGE_KEY = "dls19_uz_save_v1";
+    const STORAGE_KEY = "mourinho_dls_manager_v1";
 
-    const STARTERS = [
-      { id: "bale", name: "Gareth Bale", pos: "RW", grp: "FWD", ovr: 89, spd: 92, pas: 82, sht: 88, nat: "WAL", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Gareth_Bale_2018.jpg/220px-Gareth_Bale_2018.jpg" },
-      { id: "modric", name: "Luka Modric", pos: "CM", grp: "MID", ovr: 87, spd: 78, pas: 91, sht: 78, nat: "CRO", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Luka_Modri%C4%87_at_2018_FIFA_World_Cup_%283%29.jpg/220px-Luka_Modri%C4%87_at_2018_FIFA_World_Cup_%283%29.jpg" },
-      { id: "salah", name: "Mohamed Salah", pos: "RW", grp: "FWD", ovr: 86, spd: 91, pas: 80, sht: 86, nat: "EGY", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Mohamed_Salah_2018.jpg/220px-Mohamed_Salah_2018.jpg" },
-      { id: "vvd", name: "Virgil van Dijk", pos: "CB", grp: "DEF", ovr: 86, spd: 80, pas: 76, sht: 65, nat: "NED", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Virgil_van_Dijk_2019.jpg/220px-Virgil_van_Dijk_2019.jpg" },
-      { id: "oblak", name: "Jan Oblak", pos: "GK", grp: "DEF", ovr: 85, spd: 65, pas: 72, sht: 55, nat: "SVN", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Jan_Oblak_2018.jpg/220px-Jan_Oblak_2018.jpg" }
-    ];
-
-    const MARKET = [
-      { id: "messi", name: "Lionel Messi", pos: "RW", grp: "FWD", ovr: 92, price: 900, spd: 89, pas: 92, sht: 93, nat: "ARG", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Lionel-Messi-Argentina-2022-FIFA-World-Cup_%28cropped%29.jpg/220px-Lionel-Messi-Argentina-2022-FIFA-World-Cup_%28cropped%29.jpg" },
-      { id: "ronaldo", name: "Cristiano Ronaldo", pos: "ST", grp: "FWD", ovr: 91, price: 890, spd: 90, pas: 81, sht: 93, nat: "POR", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Cristiano_Ronaldo_2018.jpg/220px-Cristiano_Ronaldo_2018.jpg" },
-      { id: "neymar", name: "Neymar Jr", pos: "LW", grp: "FWD", ovr: 89, price: 780, spd: 91, pas: 87, sht: 85, nat: "BRA", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Neymar_Jr._with_Brazil_%285%29.jpg/220px-Neymar_Jr._with_Brazil_%285%29.jpg" },
-      { id: "mbappe", name: "Kylian Mbappe", pos: "ST", grp: "FWD", ovr: 88, price: 760, spd: 95, pas: 79, sht: 86, nat: "FRA", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Kylian_Mbapp%C3%A9_2019.jpg/220px-Kylian_Mbapp%C3%A9_2019.jpg" },
-      { id: "griezmann", name: "Antoine Griezmann", pos: "CF", grp: "FWD", ovr: 87, price: 660, spd: 84, pas: 84, sht: 86, nat: "FRA", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Antoine_Griezmann_2018.jpg/220px-Antoine_Griezmann_2018.jpg" },
-      { id: "hazard", name: "Eden Hazard", pos: "LW", grp: "FWD", ovr: 88, price: 720, spd: 90, pas: 86, sht: 84, nat: "BEL", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Eden_Hazard_World_Cup_2018_%283%29.jpg/220px-Eden_Hazard_World_Cup_2018_%283%29.jpg" },
-      { id: "kdb", name: "Kevin De Bruyne", pos: "CAM", grp: "MID", ovr: 89, price: 750, spd: 78, pas: 93, sht: 87, nat: "BEL", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Kevin_De_Bruyne_201807091.jpg/220px-Kevin_De_Bruyne_201807091.jpg" },
-      { id: "kante", name: "N'Golo Kante", pos: "CDM", grp: "MID", ovr: 88, price: 670, spd: 86, pas: 82, sht: 72, nat: "FRA", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/N%27Golo_Kant%C3%A9_2018.jpg/220px-N%27Golo_Kant%C3%A9_2018.jpg" },
-      { id: "pogba", name: "Paul Pogba", pos: "CM", grp: "MID", ovr: 86, price: 580, spd: 79, pas: 86, sht: 83, nat: "FRA", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Paul_Pogba_2018.jpg/220px-Paul_Pogba_2018.jpg" },
-      { id: "kroos", name: "Toni Kroos", pos: "CM", grp: "MID", ovr: 87, price: 630, spd: 70, pas: 91, sht: 82, nat: "GER", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Toni_Kroos_2018.jpg/220px-Toni_Kroos_2018.jpg" },
-      { id: "ramos", name: "Sergio Ramos", pos: "CB", grp: "DEF", ovr: 88, price: 650, spd: 79, pas: 77, sht: 74, nat: "ESP", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Sergio_Ramos_2017.jpg/220px-Sergio_Ramos_2017.jpg" },
-      { id: "marcelo", name: "Marcelo", pos: "LB", grp: "DEF", ovr: 86, spd: 84, pas: 85, sht: 77, nat: "BRA", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Marcelo_2018.jpg/220px-Marcelo_2018.jpg" },
-      { id: "alisson", name: "Alisson Becker", pos: "GK", grp: "DEF", ovr: 87, price: 610, spd: 66, pas: 75, sht: 56, nat: "BRA", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Alisson_Becker_2019.jpg/220px-Alisson_Becker_2019.jpg" }
-    ];
-
-    const CUP_STAGES = [
-      { stage: "Chorak final", rival: "London Blues 19", ovr: 80, prize: 260 },
-      { stage: "Yarim final", rival: "Turin Juve 19", ovr: 84, prize: 380 },
-      { stage: "Final", rival: "Catalan XI 19", ovr: 88, prize: 650 }
-    ];
-
-    let save = null;
-    let grpFilter = "ALL";
-
-    function onBaleImgFail(img) {
-      img.style.display = "none";
-      document.getElementById("baleBackup").classList.remove("hidden");
+    // Oflayn SVG gerb yaratuvchi
+    function badgeSVG(c1, c2, code, px = 30) {
+      return `<svg width="${px}" height="${px}" viewBox="0 0 40 40" style="flex-shrink:0;">
+        <path d="M20 3 L35 9 L32 25 C30 32 25 36 20 38 C15 36 10 32 8 25 L5 9 Z" fill="${c1}" stroke="${c2}" stroke-width="2.5"/>
+        <text x="20" y="23" text-anchor="middle" fill="#fff" font-size="10" font-weight="900">${code}</text>
+      </svg>`;
     }
 
-    function toast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.remove("hidden");
-      clearTimeout(window._tTimer);
-      window._tTimer = setTimeout(() => el.classList.add("hidden"), 2400);
+    // Agar rasm yuklanmasa oflayn SVG portret qo'yiladi
+    const mImg = document.getElementById("mourinhoImg");
+    mImg.onerror = () => {
+      mImg.src = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="320" height="220" viewBox="0 0 320 220">
+        <rect width="320" height="220" fill="#172554"/>
+        <circle cx="160" cy="85" r="42" fill="#e2c7b4"/>
+        <path d="M118 76 Q160 32 202 76 Q195 52 160 48 Q125 52 118 76 Z" fill="#cbd5e1"/>
+        <path d="M88 215 Q105 142 160 142 Q215 142 232 215 Z" fill="#0f172a" stroke="#facc15" stroke-width="3"/>
+        <text x="160" y="196" text-anchor="middle" fill="#fde047" font-family="sans-serif" font-size="15" font-weight="bold">JOSE MOURINHO</text>
+      </svg>`);
+    };
+
+    const formations = [
+      {
+        name: "4-3-3 Hujum",
+        atk: 1.15, def: 0.88, poss: 0.54,
+        slots: [
+          { pos: "GK", x: 9, y: 50 },
+          { pos: "LB", x: 26, y: 18 }, { pos: "CB", x: 24, y: 39 }, { pos: "CB", x: 24, y: 61 }, { pos: "RB", x: 26, y: 82 },
+          { pos: "CM", x: 48, y: 28 }, { pos: "CM", x: 46, y: 50 }, { pos: "CM", x: 48, y: 72 },
+          { pos: "LW", x: 74, y: 20 }, { pos: "ST", x: 80, y: 50 }, { pos: "RW", x: 74, y: 80 }
+        ]
+      },
+      {
+        name: "4-4-2 Muvozanat",
+        atk: 1.0, def: 1.0, poss: 0.50,
+        slots: [
+          { pos: "GK", x: 9, y: 50 },
+          { pos: "LB", x: 26, y: 18 }, { pos: "CB", x: 24, y: 39 }, { pos: "CB", x: 24, y: 61 }, { pos: "RB", x: 26, y: 82 },
+          { pos: "LM", x: 50, y: 18 }, { pos: "CM", x: 48, y: 40 }, { pos: "CM", x: 48, y: 60 }, { pos: "RM", x: 50, y: 82 },
+          { pos: "ST", x: 77, y: 36 }, { pos: "ST", x: 77, y: 64 }
+        ]
+      },
+      {
+        name: "5-3-2 Himoya",
+        atk: 0.86, def: 1.16, poss: 0.45,
+        slots: [
+          { pos: "GK", x: 9, y: 50 },
+          { pos: "LWB", x: 28, y: 15 }, { pos: "CB", x: 22, y: 32 }, { pos: "CB", x: 21, y: 50 }, { pos: "CB", x: 22, y: 68 }, { pos: "RWB", x: 28, y: 85 },
+          { pos: "CM", x: 48, y: 28 }, { pos: "CM", x: 46, y: 50 }, { pos: "CM", x: 48, y: 72 },
+          { pos: "ST", x: 76, y: 38 }, { pos: "ST", x: 76, y: 62 }
+        ]
+      }
+    ];
+
+    const catalogClubs = [
+      { id: "rma", name: "Real Madrid", code: "RMA", league: "La Liga", c1: "#1e293b", c2: "#facc15", ovr: 88, budget: 240000 },
+      { id: "fcb", name: "FC Barcelona", code: "FCB", league: "La Liga", c1: "#991b1b", c2: "#1d4ed8", ovr: 86, budget: 210000 },
+      { id: "atm", name: "Atletico Madrid", code: "ATM", league: "La Liga", c1: "#b91c1c", c2: "#ffffff", ovr: 84, budget: 175000 },
+      { id: "rso", name: "Real Sociedad", code: "RSO", league: "La Liga", c1: "#0369a1", c2: "#ffffff", ovr: 81, budget: 140000 },
+
+      { id: "mci", name: "Manchester City", code: "MCI", league: "Premyer Liga", c1: "#0284c7", c2: "#bae6fd", ovr: 89, budget: 260000 },
+      { id: "ars", name: "Arsenal FC", code: "ARS", league: "Premyer Liga", c1: "#dc2626", c2: "#fde047", ovr: 87, budget: 220000 },
+      { id: "liv", name: "Liverpool FC", code: "LIV", league: "Premyer Liga", c1: "#b91c1c", c2: "#f8fafc", ovr: 87, budget: 215000 },
+      { id: "che", name: "Chelsea FC", code: "CHE", league: "Premyer Liga", c1: "#1d4ed8", c2: "#93c5fd", ovr: 84, budget: 205000 },
+
+      { id: "bay", name: "Bayern Munich", code: "BAY", league: "Seriya A / Top", c1: "#dc2626", c2: "#ffffff", ovr: 87, budget: 225000 },
+      { id: "int", name: "Inter Milan", code: "INT", league: "Seriya A / Top", c1: "#1e3a8a", c2: "#0284c7", ovr: 86, budget: 195000 },
+      { id: "acm", name: "AC Milan", code: "ACM", league: "Seriya A / Top", c1: "#991b1b", c2: "#0f172a", ovr: 84, budget: 180000 },
+      { id: "juv", name: "Juventus FC", code: "JUV", league: "Seriya A / Top", c1: "#111827", c2: "#f8fafc", ovr: 83, budget: 175000 }
+    ];
+
+    const sampleNames = [
+      "Vinicius Jr.", "Jude Bellingham", "Kylian Mbappe", "Luka Modric", "Rodri Hernandez",
+      "Erling Haaland", "Kevin De Bruyne", "Bukayo Saka", "Martin Odegaard", "Mohamed Salah",
+      "Virgil van Dijk", "William Saliba", "Ruben Dias", "Theo Hernandez", "Achraf Hakimi",
+      "Lautaro Martinez", "Harry Kane", "Jamal Musiala", "Alisson Becker", "Thibaut Courtois",
+      "Rafael Leao", "Florian Wirtz", "Pedri Gonzalez", "Gavi Paez", "Dani Carvajal"
+    ];
+
+    const posOrder11 = ["GK", "LB", "CB", "CB", "RB", "CM", "CM", "CM", "LW", "ST", "RW"];
+
+    // Har bir klub uchun 11 asosiy + 8 zaxira (jami 19 o'yinchi) yaratish
+    function makeClubSquad(club, seedIdx) {
+      const list = [];
+      for (let i = 0; i < 19; i++) {
+        const isStarter = i < 11;
+        const pos = isStarter ? posOrder11[i] : ["GK", "DF", "MF", "FW"][i % 4];
+        const name = sampleNames[(seedIdx * 7 + i * 3) % sampleNames.length] + (i >= 11 ? ` #${i + 1}` : "");
+        const ovr = Math.max(72, Math.min(92, club.ovr + (isStarter ? 1 : -4) + ((i % 3) - 1)));
+        list.push({
+          id: `${club.id}_${i}`,
+          name,
+          pos,
+          ovr,
+          stamina: 100,
+          goals: 0,
+          wage: ovr * 45,
+          starter: isStarter
+        });
+      }
+      return list;
     }
 
-    function makeSave(manager, club, formation) {
+    function createInitialState() {
+      const clubs = catalogClubs.map((c, idx) => ({
+        ...c,
+        p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0,
+        players: makeClubSquad(c, idx)
+      }));
+
+      // Chempionlar Ligasida eng kuchli 8 klub ishtirok etadi
+      const uclTable = [...clubs]
+        .sort((a, b) => b.ovr - a.ovr)
+        .slice(0, 8)
+        .map((c) => ({
+          id: c.id, name: c.name, code: c.code, c1: c.c1, c2: c.c2, ovr: c.ovr,
+          p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0
+        }));
+
+      const market = [
+        { id: "m1", name: "Cole Palmer", pos: "MF", ovr: 87, price: 78000, wage: 3600, bought: false },
+        { id: "m2", name: "Nico Williams", pos: "FW", ovr: 86, price: 72000, wage: 3300, bought: false },
+        { id: "m3", name: "Alessandro Bastoni", pos: "DF", ovr: 87, price: 75000, wage: 3400, bought: false },
+        { id: "m4", name: "Gianluigi Donnarumma", pos: "GK", ovr: 86, price: 65000, wage: 3100, bought: false },
+        { id: "m5", name: "Federico Valverde", pos: "MF", ovr: 88, price: 84000, wage: 3900, bought: false },
+        { id: "m6", name: "Victor Osimhen", pos: "FW", ovr: 87, price: 79000, wage: 3700, bought: false }
+      ];
+
       return {
-        manager,
-        club,
-        formation,
-        coins: 800,
-        stadium: 1,
-        cups: 0,
-        squad: STARTERS.map(p => ({ ...p })),
-        cup: { active: false, idx: 0, done: false }
+        onIntro: true,
+        selectedClubId: "rma",
+        activeView: "play",
+        compMode: "league",
+        leagueFilter: "ALL",
+        formationIdx: 0,
+        roundLeague: 1,
+        roundUcl: 1,
+        soundOn: true,
+        clubs,
+        uclTable,
+        market
       };
     }
 
-    function persist() {
-      if (!save) return;
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(save));
-      render();
-    }
-
-    function restore() {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return;
-      try { save = JSON.parse(raw); } catch { save = null; }
-    }
-
-    function startCareer() {
-      const manager = document.getElementById("inpManager").value.trim();
-      const club = document.getElementById("inpClub").value.trim();
-      const formation = document.getElementById("inpFormation").value;
-      if (!manager || !club) {
-        toast("Menejer ismi va klub nomini kiriting.");
-        return;
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createInitialState();
+        return { ...createInitialState(), ...JSON.parse(raw) };
+      } catch {
+        return createInitialState();
       }
-      save = makeSave(manager, club, formation);
-      persist();
-      toast(`${club} klubi tayyor! Gareth Bale safda.`);
     }
 
-    function resetSave() {
-      stopMatch();
-      localStorage.removeItem(STORAGE_KEY);
-      save = null;
-      document.getElementById("gameMain").classList.add("hidden");
-      document.getElementById("resetBtn").classList.add("hidden");
-      document.getElementById("introScreen").classList.remove("hidden");
-      document.getElementById("topClub").textContent = "Dream League Soccer 2019";
-      document.getElementById("topManager").textContent = "Akkaunt yaratilmagan";
-      document.getElementById("hudCoins").textContent = "0";
-      document.getElementById("hudOvr").textContent = "0";
-      document.getElementById("hudStad").textContent = "1-lv";
-      document.getElementById("hudCup").textContent = "0";
+    let state = loadState();
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
     }
 
-    function getAvgOvr() {
-      if (!save || !save.squad.length) return 0;
-      return Math.round(save.squad.reduce((a, b) => a + b.ovr, 0) / save.squad.length);
+    // Oflayn Web Audio tovushlari
+    let actx = null;
+    function tone(freq, dur = 0.12, type = "triangle", delay = 0) {
+      if (!state.soundOn) return;
+      try {
+        if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+        if (actx.state === "suspended") actx.resume();
+        const t = actx.currentTime + delay;
+        const o = actx.createOscillator();
+        const g = actx.createGain();
+        o.type = type; o.frequency.setValueAtTime(freq, t);
+        g.gain.setValueAtTime(0.1, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        o.connect(g); g.connect(actx.destination);
+        o.start(t); o.stop(t + dur);
+      } catch {}
+    }
+    const sfxStart = () => { tone(2100, 0.12, "triangle", 0); tone(2400, 0.16, "triangle", 0.13); };
+    const sfxGoal = () => { tone(523, 0.1, "square", 0); tone(659, 0.1, "square", 0.1); tone(784, 0.22, "square", 0.2); };
+    const sfxEnd = () => { tone(659, 0.13, "sine", 0); tone(494, 0.22, "sine", 0.14); };
+
+    function myClub() {
+      return state.clubs.find((c) => c.id === state.selectedClubId) || state.clubs[0];
     }
 
-    function stadBonus(lv = save.stadium) {
-      return 150 + (lv - 1) * 95;
+    function startersOf(club) {
+      return club.players.filter((p) => p.starter);
     }
 
-    function stadCost(lv = save.stadium) {
-      return lv * 360;
+    function benchOf(club) {
+      return club.players.filter((p) => !p.starter);
     }
 
-    function switchTab(tab) {
-      document.querySelectorAll(".menu-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
-      ["squad", "transfers", "stadium", "match"].forEach(id => {
-        document.getElementById(`tab-${id}`).classList.toggle("hidden", id !== tab);
+    function clubOvr(club) {
+      const st = startersOf(club);
+      if (!st.length) return club.ovr;
+      const val = st.reduce((acc, p) => acc + p.ovr * (0.75 + 0.25 * (p.stamina / 100)), 0) / st.length;
+      return Math.round(val);
+    }
+
+    function currentOpponent() {
+      const me = myClub();
+      if (state.compMode === "ucl") {
+        const uclPool = state.uclTable.filter((c) => c.id !== me.id);
+        const target = uclPool[(state.roundUcl - 1) % uclPool.length] || uclPool[0];
+        return state.clubs.find((c) => c.id === target.id) || state.clubs[1];
+      }
+      const sameLeague = state.clubs.filter((c) => c.league === me.league && c.id !== me.id);
+      return sameLeague[(state.roundLeague - 1) % sameLeague.length] || state.clubs[1];
+    }
+
+    // Jonli maydon chizish
+    const liveCanvas = document.getElementById("livePitch");
+    const lCtx = liveCanvas.getContext("2d");
+    let match = {
+      running: false, timer: null, min: 0,
+      hg: 0, ag: 0, hs: 0, hot: 0, as: 0, aot: 0,
+      hxg: 0, axg: 0, hd: 0, ad: 0, ht: 0, tt: 0,
+      bx: 320, by: 120, tx: 320, ty: 120, status: "Tayyor"
+    };
+
+    function drawLivePitch() {
+      const w = liveCanvas.width, h = liveCanvas.height;
+      lCtx.clearRect(0, 0, w, h);
+      for (let i = 0; i < 10; i++) {
+        lCtx.fillStyle = i % 2 === 0 ? "#15803d" : "#166534";
+        lCtx.fillRect(i * (w / 10), 0, w / 10, h);
+      }
+      lCtx.strokeStyle = "rgba(255,255,255,0.8)";
+      lCtx.lineWidth = 2.5;
+      lCtx.strokeRect(10, 10, w - 20, h - 20);
+      lCtx.beginPath(); lCtx.moveTo(w / 2, 10); lCtx.lineTo(w / 2, h - 10); lCtx.stroke();
+      lCtx.beginPath(); lCtx.arc(w / 2, h / 2, 36, 0, Math.PI * 2); lCtx.stroke();
+      lCtx.strokeRect(10, h / 2 - 50, 65, 100);
+      lCtx.strokeRect(w - 75, h / 2 - 50, 65, 100);
+
+      match.bx += (match.tx - match.bx) * 0.22;
+      match.by += (match.ty - match.by) * 0.22;
+      lCtx.fillStyle = "#fff";
+      lCtx.beginPath(); lCtx.arc(match.bx, match.by, 7, 0, Math.PI * 2); lCtx.fill();
+      lCtx.strokeStyle = "#0f172a"; lCtx.lineWidth = 2; lCtx.stroke();
+    }
+
+    function pushLog(msg, goal = false) {
+      const box = document.getElementById("matchLog");
+      const el = document.createElement("div");
+      el.className = `log-line ${goal ? "log-goal" : ""}`;
+      el.textContent = msg;
+      box.prepend(el);
+    }
+
+    function addStatsToTable(arr, idA, idB, gA, gB) {
+      const a = arr.find((x) => x.id === idA);
+      const b = arr.find((x) => x.id === idB);
+      if (!a || !b) return;
+      a.p++; b.p++; a.gf += gA; a.ga += gB; b.gf += gB; b.ga += gA;
+      if (gA > gB) { a.w++; a.pts += 3; b.l++; }
+      else if (gA < gB) { b.w++; b.pts += 3; a.l++; }
+      else { a.d++; a.pts++; b.d++; b.pts++; }
+    }
+
+    function simOtherLeagueMatches(me, opp) {
+      const others = state.clubs.filter((c) => c.league === me.league && c.id !== me.id && c.id !== opp.id);
+      if (others.length >= 2) {
+        const g1 = Math.max(0, Math.round((others[0].ovr - 82) * 0.3 + Math.random() * 2));
+        const g2 = Math.max(0, Math.round((others[1].ovr - 82) * 0.3 + Math.random() * 2));
+        addStatsToTable(state.clubs, others[0].id, others[1].id, g1, g2);
+        pushLog(`Liga natijasi: ${others[0].name} ${g1} : ${g2} ${others[1].name}`);
+      }
+    }
+
+    function simOtherUclMatches(me, opp) {
+      const others = state.uclTable.filter((c) => c.id !== me.id && c.id !== opp.id);
+      for (let i = 0; i + 1 < others.length; i += 2) {
+        const g1 = Math.max(0, Math.round((others[i].ovr - 83) * 0.3 + Math.random() * 2));
+        const g2 = Math.max(0, Math.round((others[i + 1].ovr - 83) * 0.3 + Math.random() * 2));
+        addStatsToTable(state.uclTable, others[i].id, others[i + 1].id, g1, g2);
+      }
+    }
+
+    function startLiveMatch() {
+      if (match.running) return;
+      const me = myClub();
+      const opp = currentOpponent();
+      const form = formations[state.formationIdx];
+
+      match.running = true; match.min = 0;
+      match.hg = 0; match.ag = 0; match.hs = 0; match.hot = 0; match.as = 0; match.aot = 0;
+      match.hxg = 0; match.axg = 0; match.hd = 0; match.ad = 0; match.ht = 0; match.tt = 0;
+      match.bx = 320; match.by = 120; match.tx = 320; match.ty = 120;
+      match.status = "O‘yin ketmoqda";
+
+      document.getElementById("startLiveBtn").disabled = true;
+      document.getElementById("matchLog").innerHTML = "";
+      sfxStart();
+      pushLog(`Mourinho ko‘rsatmasi bilan ${me.name} vs ${opp.name} boshlandi!`);
+
+      const myPow = clubOvr(me) * form.atk;
+      const oppPow = opp.ovr / form.def;
+
+      match.timer = setInterval(() => {
+        match.min += 3;
+        match.tt++;
+
+        me.players.forEach((p) => {
+          if (p.starter) p.stamina = Math.max(40, p.stamina - 0.85);
+          else p.stamina = Math.min(100, p.stamina + 0.65);
+        });
+
+        const hPossP = Math.min(0.74, Math.max(0.26, form.poss + (myPow - oppPow) * 0.012));
+        const hasBall = Math.random() < hPossP;
+        if (hasBall) match.ht++;
+
+        match.tx = hasBall ? 320 + Math.random() * 270 : 50 + Math.random() * 270;
+        match.ty = 30 + Math.random() * 180;
+
+        if (hasBall && Math.random() < 0.25 * form.atk) {
+          match.hd++;
+          if (Math.random() < 0.56) {
+            match.hs++;
+            const xg = +(0.08 + Math.random() * 0.26).toFixed(2);
+            match.hxg += xg;
+            if (Math.random() < 0.55) match.hot++;
+            if (xg > 0.21 && Math.random() < 0.34 * (myPow / 86)) {
+              const attackers = startersOf(me).filter((p) => p.pos !== "GK");
+              const sc = attackers[Math.floor(Math.random() * attackers.length)] || startersOf(me)[0];
+              sc.goals++;
+              match.hg++;
+              match.status = `GOL! ${sc.name} (${match.min}')`;
+              sfxGoal();
+              pushLog(`${match.min}' — GOOOL! ${sc.name} (${me.name}) gol urdi! (${match.hg}:${match.ag})`, true);
+            }
+          }
+        } else if (!hasBall && Math.random() < 0.22 / form.def) {
+          match.ad++;
+          if (Math.random() < 0.5) {
+            match.as++;
+            const xg = +(0.08 + Math.random() * 0.25).toFixed(2);
+            match.axg += xg;
+            if (Math.random() < 0.5) match.aot++;
+            if (xg > 0.21 && Math.random() < 0.29 * (oppPow / 86)) {
+              match.ag++;
+              match.status = `GOL! ${opp.name} (${match.min}')`;
+              sfxGoal();
+              pushLog(`${match.min}' — ${opp.name} gol urdi. (${match.hg}:${match.ag})`, true);
+            }
+          }
+        }
+
+        renderMatchPanel();
+
+        if (match.min >= 90) {
+          clearInterval(match.timer);
+          match.running = false;
+          document.getElementById("startLiveBtn").disabled = false;
+          match.status = "Yakunlandi";
+          sfxEnd();
+
+          if (state.compMode === "ucl") {
+            addStatsToTable(state.uclTable, me.id, opp.id, match.hg, match.ag);
+            simOtherUclMatches(me, opp);
+            state.roundUcl++;
+          } else {
+            addStatsToTable(state.clubs, me.id, opp.id, match.hg, match.ag);
+            simOtherLeagueMatches(me, opp);
+            state.roundLeague++;
+          }
+
+          const prize = match.hg > match.ag ? 25000 : match.hg === match.ag ? 10000 : 4000;
+          me.budget += prize;
+          pushLog(`90' — Yakun: ${match.hg}:${match.ag} (+$${prize.toLocaleString()}).`);
+          renderAll();
+          saveState();
+        }
+      }, 140);
+    }
+
+    // Taktika maydonida 11 o'yinchini o'z pozitsiyasida ko'rsatish
+    let selectedBenchId = null;
+    function renderTacticsView() {
+      const me = myClub();
+      const form = formations[state.formationIdx];
+
+      const fBtns = document.getElementById("formationBtns");
+      fBtns.innerHTML = "";
+      formations.forEach((f, idx) => {
+        const b = document.createElement("button");
+        b.className = `btn ${idx === state.formationIdx ? "active" : ""}`;
+        b.textContent = f.name;
+        b.onclick = () => { state.formationIdx = idx; renderAll(); saveState(); };
+        fBtns.appendChild(b);
       });
-      if (tab !== "match") stopMatch();
-    }
 
-    function filterMarket(grp) {
-      grpFilter = grp;
-      document.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c.dataset.grp === grp));
-      renderMarket();
-    }
+      const field = document.getElementById("tacticField");
+      field.querySelectorAll(".pos-node").forEach((el) => el.remove());
 
-    function boostPlayer(id) {
-      const p = save.squad.find(x => x.id === id);
-      if (!p || p.ovr >= 99) return;
-      const cost = (p.ovr - 75) * 18;
-      if (save.coins < cost) {
-        toast(`Yetarli tanga yo‘q (${cost} tanga kerak).`);
-        return;
-      }
-      save.coins -= cost;
-      p.ovr += 1;
-      p.spd = Math.min(99, p.spd + 1);
-      p.pas = Math.min(99, p.pas + 1);
-      p.sht = Math.min(99, p.sht + 1);
-      persist();
-      toast(`${p.name} -> OVR ${p.ovr}!`);
-    }
+      const st = startersOf(me);
+      form.slots.forEach((slot, i) => {
+        const pl = st[i] || me.players[i];
+        const node = document.createElement("div");
+        node.className = "pos-node";
+        node.style.left = `${slot.x}%`;
+        node.style.top = `${slot.y}%`;
+        node.innerHTML = `<span>${slot.pos} • ${pl.ovr}</span><strong>${pl.name.split(" ").pop()}</strong>`;
+        node.title = "Zaxira o‘yinchisi tanlangan bo‘lsa, shu pozitsiyaga tushadi";
+        node.onclick = () => {
+          if (!selectedBenchId) return;
+          const benchPl = me.players.find((x) => x.id === selectedBenchId);
+          if (!benchPl) return;
+          pl.starter = false;
+          benchPl.starter = true;
+          benchPl.pos = slot.pos;
+          selectedBenchId = null;
+          renderAll();
+          saveState();
+        };
+        field.appendChild(node);
+      });
 
-    function buyTransfer(id) {
-      const item = MARKET.find(x => x.id === id);
-      if (!item || save.squad.some(x => x.id === item.id)) return;
-      if (save.coins < item.price) {
-        toast(`Yetarli tanga yo‘q (${item.price} tanga kerak).`);
-        return;
-      }
-      save.coins -= item.price;
-      save.squad.push({ ...item });
-      persist();
-      toast(`${item.name} klubga qo‘shildi!`);
-    }
-
-    function buildStadium() {
-      const cost = stadCost();
-      if (save.coins < cost) {
-        toast(`Stadion uchun ${cost} tanga kerak.`);
-        return;
-      }
-      save.coins -= cost;
-      save.stadium += 1;
-      persist();
-      toast(`Stadion ${save.stadium}-darajaga ko‘tarildi!`);
-    }
-
-    function addFeed(html) {
-      const box = document.getElementById("matchFeed");
-      const row = document.createElement("div");
-      row.className = "feed-row";
-      row.innerHTML = html;
-      box.prepend(row);
-    }
-
-    // --- MAYDON O'YINI ---
-    const canvas = document.getElementById("gameCanvas");
-    const ctx = canvas.getContext("2d");
-
-    let running = false;
-    let secs = 60;
-    let hGoals = 0;
-    let aGoals = 0;
-    let frameId = null;
-    let clockId = null;
-    let aiTick = 0;
-    let sprintOn = false;
-
-    const keys = { up: false, down: false, left: false, right: false };
-    const pUser = { x: 250, y: 245, r: 16 };
-    const pMate = { x: 415, y: 145, r: 15 };
-    const pOpp = { x: 650, y: 245, r: 16 };
-    const ball = { x: 268, y: 245, vx: 0, vy: 0, r: 8, who: "user" };
-
-    function setKey(k, v) {
-      keys[k] = v;
-    }
-
-    window.addEventListener("keydown", e => {
-      const k = e.key.toLowerCase();
-      if (k === "w" || e.key === "ArrowUp") keys.up = true;
-      if (k === "s" || e.key === "ArrowDown") keys.down = true;
-      if (k === "a" || e.key === "ArrowLeft") keys.left = true;
-      if (k === "d" || e.key === "ArrowRight") keys.right = true;
-      if (k === "shift") sprintOn = true;
-      if (k === " ") { e.preventDefault(); actionShoot(); }
-      if (k === "e" || k === "p") actionPass();
-    });
-
-    window.addEventListener("keyup", e => {
-      const k = e.key.toLowerCase();
-      if (k === "w" || e.key === "ArrowUp") keys.up = false;
-      if (k === "s" || e.key === "ArrowDown") keys.down = false;
-      if (k === "a" || e.key === "ArrowLeft") keys.left = false;
-      if (k === "d" || e.key === "ArrowRight") keys.right = false;
-      if (k === "shift") sprintOn = false;
-    });
-
-    function resetPitch() {
-      pUser.x = 250; pUser.y = 245;
-      pMate.x = 415; pMate.y = 145;
-      pOpp.x = 650; pOpp.y = 245;
-      ball.x = pUser.x + 18; ball.y = pUser.y;
-      ball.vx = 0; ball.vy = 0;
-      ball.who = "user";
-    }
-
-    function initCup() {
-      stopMatch();
-      save.cup = { active: true, idx: 0, done: false };
-      hGoals = 0;
-      aGoals = 0;
-      document.getElementById("gHome").textContent = "0";
-      document.getElementById("gAway").textContent = "0";
-      const stg = CUP_STAGES[0];
-      document.getElementById("homeClubTitle").textContent = save.club;
-      document.getElementById("homeClubOvr").textContent = `OVR ${getAvgOvr()}`;
-      document.getElementById("awayClubTitle").textContent = stg.rival;
-      document.getElementById("awayClubOvr").textContent = `OVR ${stg.ovr}`;
-      addFeed(`Turnir boshlandi: <strong>${stg.stage}</strong> (${stg.rival}).`);
-      persist();
-    }
-
-    function startMatch() {
-      if (!save || !save.cup.active || running) return;
-      hGoals = 0;
-      aGoals = 0;
-      secs = 60;
-      aiTick = 0;
-      document.getElementById("gHome").textContent = "0";
-      document.getElementById("gAway").textContent = "0";
-      document.getElementById("matchTimer").textContent = "60s";
-      resetPitch();
-      running = true;
-      addFeed("<strong>Hushtak chalindi!</strong> O‘yin boshlandi!");
-
-      clockId = setInterval(() => {
-        secs -= 1;
-        document.getElementById("matchTimer").textContent = `${secs}s`;
-        if (secs <= 0) finishMatch();
-      }, 1000);
-
-      loopPitch();
-    }
-
-    function stopMatch() {
-      running = false;
-      clearInterval(clockId);
-      cancelAnimationFrame(frameId);
-    }
-
-    function actionPass() {
-      if (!running) return;
-      if (ball.who === "user") {
-        ball.who = null;
-        const dx = pMate.x - ball.x;
-        const dy = pMate.y - ball.y;
-        const d = Math.hypot(dx, dy) || 1;
-        ball.vx = (dx / d) * 9.8;
-        ball.vy = (dy / d) * 9.8;
-        addFeed("Pas uzatildi.");
-      }
-    }
-
-    function actionShoot() {
-      if (!running) return;
-      if (ball.who === "user" || ball.who === "mate") {
-        const sh = ball.who === "user" ? pUser : pMate;
-        ball.who = null;
-        const gx = canvas.width - 36;
-        const gy = canvas.height / 2 + (Math.random() * 54 - 27);
-        const dx = gx - sh.x;
-        const dy = gy - sh.y;
-        const d = Math.hypot(dx, dy) || 1;
-        const power = Math.max(0, (getAvgOvr() - 80) * 0.25);
-        ball.vx = (dx / d) * (13.2 + power);
-        ball.vy = (dy / d) * (13.2 + power);
-        addFeed("Darvozaga zarba!");
-      }
-    }
-
-    function goalScored(team) {
-      if (team === "home") {
-        hGoals += 1;
-        document.getElementById("gHome").textContent = hGoals;
-        addFeed(`<strong>GOOOOL!</strong> ${save.club} (${hGoals}:${aGoals})!`);
-        toast("GOOOOL!");
-      } else {
-        aGoals += 1;
-        document.getElementById("gAway").textContent = aGoals;
-        addFeed(`Raqib gol urdi (${hGoals}:${aGoals}).`);
-      }
-      resetPitch();
-    }
-
-    function finishMatch() {
-      stopMatch();
-      const stg = CUP_STAGES[save.cup.idx];
-      const bonus = stadBonus();
-      let win = hGoals > aGoals;
-      if (hGoals === aGoals) {
-        win = (getAvgOvr() + save.stadium) >= stg.ovr;
-      }
-      const reward = win ? stg.prize + bonus : Math.round(bonus * 0.6);
-      save.coins += reward;
-
-      if (win) {
-        addFeed(`<strong>${stg.stage} yutildi!</strong> ${save.club} ${hGoals}:${aGoals} ${stg.rival} (+${reward} tanga).`);
-        if (save.cup.idx === CUP_STAGES.length - 1) {
-          save.cups += 1;
-          save.cup.active = false;
-          save.cup.done = true;
-          addFeed(`<strong>CHEMPION!</strong> ${save.club} 2019 Kubogini yutdi!`);
-          toast("Tabriklaymiz! Kubok sizniki!");
-        } else {
-          save.cup.idx += 1;
-          addFeed(`Keyingi bosqich: <strong>${CUP_STAGES[save.cup.idx].stage}</strong>.`);
-          toast(`${stg.stage} g‘alabasi!`);
-        }
-      } else {
-        save.cup.active = false;
-        save.cup.done = true;
-        addFeed(`<strong>Mag‘lubiyat:</strong> ${save.club} ${hGoals}:${aGoals} ${stg.rival} (+${reward} tanga).`);
-        toast("Turnir tugadi. Tarkibni kuchaytirib yana urinib ko‘r!");
-      }
-
-      persist();
-    }
-
-    function tickPhysics() {
-      const stg = CUP_STAGES[save.cup.idx] || { ovr: 82 };
-      const mult = 1 + (getAvgOvr() - 80) * 0.012;
-      const spd = (sprintOn ? 5.7 : 4.0) * mult;
-
-      let mx = 0, my = 0;
-      if (keys.up) my -= 1;
-      if (keys.down) my += 1;
-      if (keys.left) mx -= 1;
-      if (keys.right) mx += 1;
-      if (mx && my) { mx *= 0.7071; my *= 0.7071; }
-
-      pUser.x = Math.max(44, Math.min(canvas.width - 44, pUser.x + mx * spd));
-      pUser.y = Math.max(44, Math.min(canvas.height - 44, pUser.y + my * spd));
-
-      const tx = Math.min(canvas.width - 135, pUser.x + 115);
-      const ty = pUser.y < canvas.height / 2 ? canvas.height * 0.72 : canvas.height * 0.28;
-      pMate.x += (tx - pMate.x) * 0.03;
-      pMate.y += (ty - pMate.y) * 0.03;
-
-      const oppSpd = 2.6 + (stg.ovr - 78) * 0.06;
-      const odx = ball.x - pOpp.x;
-      const ody = ball.y - pOpp.y;
-      const od = Math.hypot(odx, ody) || 1;
-      pOpp.x += (odx / od) * oppSpd;
-      pOpp.y += (ody / od) * oppSpd;
-
-      if (ball.who === "user") {
-        ball.x = pUser.x + (mx >= 0 ? 18 : -18);
-        ball.y = pUser.y + my * 10;
-        if (Math.hypot(ball.x - pOpp.x, ball.y - pOpp.y) < 22 && Math.random() < 0.035) {
-          ball.who = "opp";
-          toast("Raqib to‘pni oldi!");
-        }
-      } else if (ball.who === "mate") {
-        ball.x = pMate.x + 16;
-        ball.y = pMate.y;
-        if (Math.random() < 0.03) actionShoot();
-      } else if (ball.who === "opp") {
-        ball.x = pOpp.x - 16;
-        ball.y = pOpp.y;
-        aiTick += 1;
-        if (Math.hypot(ball.x - pUser.x, ball.y - pUser.y) < 24) {
-          ball.who = "user";
-          aiTick = 0;
-          toast("To‘pni qaytarding!");
-        } else if (aiTick > 185) {
-          aiTick = 0;
-          if (Math.random() < 0.34) goalScored("away");
-          else ball.who = null;
-        }
-      } else {
-        ball.x += ball.vx;
-        ball.y += ball.vy;
-        ball.vx *= 0.965;
-        ball.vy *= 0.965;
-
-        const gTop = canvas.height / 2 - 55;
-        const gBot = canvas.height / 2 + 55;
-        if (ball.x >= canvas.width - 42 && ball.y > gTop && ball.y < gBot) {
-          goalScored("home");
-          return;
-        }
-
-        if (ball.y < 36 || ball.y > canvas.height - 36) ball.vy *= -0.8;
-        if (ball.x < 36 || ball.x > canvas.width - 36) ball.vx *= -0.7;
-
-        if (Math.hypot(ball.x - pUser.x, ball.y - pUser.y) < 23) ball.who = "user";
-        else if (Math.hypot(ball.x - pMate.x, ball.y - pMate.y) < 22) ball.who = "mate";
-        else if (Math.hypot(ball.x - pOpp.x, ball.y - pOpp.y) < 23) ball.who = "opp";
-      }
-    }
-
-    function paintPitch() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = "#177036";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      ctx.strokeStyle = "rgba(255,255,255,0.8)";
-      ctx.lineWidth = 3;
-      ctx.strokeRect(32, 32, canvas.width - 64, canvas.height - 64);
-
-      ctx.beginPath();
-      ctx.moveTo(canvas.width / 2, 32);
-      ctx.lineTo(canvas.width / 2, canvas.height - 32);
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.arc(canvas.width / 2, canvas.height / 2, 58, 0, Math.PI * 2);
-      ctx.stroke();
-
-      ctx.strokeRect(32, canvas.height / 2 - 86, 90, 172);
-      ctx.strokeRect(canvas.width - 122, canvas.height / 2 - 86, 90, 172);
-
-      ctx.fillStyle = "rgba(255, 208, 0, 0.3)";
-      ctx.fillRect(canvas.width - 38, canvas.height / 2 - 55, 12, 110);
-
-      ctx.fillStyle = "#ffd000";
-      ctx.beginPath();
-      ctx.arc(pUser.x, pUser.y, pUser.r, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = "#07192f";
-      ctx.font = "bold 10px sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText("SEN", pUser.x, pUser.y + 3.5);
-
-      ctx.fillStyle = "#48b5ff";
-      ctx.beginPath();
-      ctx.arc(pMate.x, pMate.y, pMate.r, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = "#ff4d6d";
-      ctx.beginPath();
-      ctx.arc(pOpp.x, pOpp.y, pOpp.r, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = "#ffffff";
-      ctx.beginPath();
-      ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    function loopPitch() {
-      if (!running) return;
-      tickPhysics();
-      paintPitch();
-      frameId = requestAnimationFrame(loopPitch);
-    }
-
-    function playerCard(p, isMarket, owned) {
-      const init = p.name.split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
-      const cost = isMarket ? p.price : (p.ovr - 75) * 18;
-      const btnText = isMarket
-        ? (owned ? "Jamoaga olingan" : `Sotib olish (${cost})`)
-        : `+1 Reyting (${cost})`;
-      const btnCls = isMarket ? (owned ? "btn-dark" : "btn-yellow") : "btn-blue";
-      const fn = isMarket ? `buyTransfer('${p.id}')` : `boostPlayer('${p.id}')`;
-
-      return `
-        <div class="dls-card">
-          <div class="dls-card-top">
-            <div class="face-box">
-              <img src="${p.img || ""}" alt="${p.name}" onerror="this.style.display='none'; this.parentElement.textContent='${init}';" />
-            </div>
-            <div>
-              <div><span class="rating-pill">${p.ovr}</span><span class="pos-tag">${p.pos} • ${p.nat}</span></div>
-              <div style="font-weight:900;font-size:14px;margin-top:3px;">${p.name}</div>
-              <div style="font-size:11px;color:var(--soft);">${isMarket ? `Narx: ${cost} tanga` : `Kuchaytirish: ${cost} tanga`}</div>
-            </div>
+      const benchBox = document.getElementById("benchList");
+      benchBox.innerHTML = "";
+      benchOf(me).forEach((bp) => {
+        const row = document.createElement("div");
+        row.className = "r-row";
+        row.style.border = bp.id === selectedBenchId ? "1.5px solid #fde047" : "none";
+        row.innerHTML = `
+          <div><strong>${bp.name}</strong> <span style="color:#94a3b8;">(${bp.pos} • ${Math.round(bp.stamina)}%)</span></div>
+          <div style="display:flex;gap:5px;align-items:center;">
+            <span style="color:#38bdf8;font-weight:800;">OVR ${bp.ovr}</span>
+            <button class="btn ${bp.id === selectedBenchId ? "gold" : ""}">${bp.id === selectedBenchId ? "Tanlandi" : "Almashtir"}</button>
           </div>
-          <div class="stats-mini">
-            <div><b>${p.spd}</b>SPD</div>
-            <div><b>${p.pas}</b>PAS</div>
-            <div><b>${p.sht}</b>SHT</div>
+        `;
+        row.querySelector("button").onclick = () => {
+          selectedBenchId = selectedBenchId === bp.id ? null : bp.id;
+          renderTacticsView();
+        };
+        benchBox.appendChild(row);
+      });
+    }
+
+    function renderLeaguesView() {
+      const lBtns = document.getElementById("leagueFilterBtns");
+      const filters = ["ALL", "Premyer Liga", "La Liga", "Seriya A / Top"];
+      lBtns.innerHTML = "";
+      filters.forEach((f) => {
+        const b = document.createElement("button");
+        b.className = `btn ${state.leagueFilter === f ? "active" : ""}`;
+        b.textContent = f === "ALL" ? "Barcha klublar" : f;
+        b.onclick = () => { state.leagueFilter = f; renderLeaguesView(); saveState(); };
+        lBtns.appendChild(b);
+      });
+
+      const me = myClub();
+      const rows = (state.leagueFilter === "ALL" ? state.clubs : state.clubs.filter((c) => c.league === state.leagueFilter))
+        .slice()
+        .sort((a, b) => b.pts - a.pts || (b.gf - b.ga) - (a.gf - a.ga) || b.gf - a.gf);
+
+      const tb = document.getElementById("leagueTableBody");
+      tb.innerHTML = "";
+      rows.forEach((c, i) => {
+        const gd = c.gf - c.ga;
+        const tr = document.createElement("tr");
+        if (c.id === me.id) tr.className = "hl-row";
+        tr.innerHTML = `
+          <td><div style="display:flex;align-items:center;gap:6px;">${badgeSVG(c.c1, c.c2, c.code, 20)}<span>${i + 1}. ${c.name}</span></div></td>
+          <td>${c.league}</td><td>${c.p}</td><td>${c.w}</td><td>${c.d}</td><td>${c.l}</td>
+          <td>${gd > 0 ? "+" + gd : gd}</td><td><strong>${c.pts}</strong></td>
+        `;
+        tb.appendChild(tr);
+      });
+    }
+
+    function renderUclView() {
+      const me = myClub();
+      const sorted = [...state.uclTable].sort((a, b) => b.pts - a.pts || (b.gf - b.ga) - (a.gf - a.ga) || b.gf - a.gf);
+      const tb = document.getElementById("uclTableBody");
+      tb.innerHTML = "";
+      sorted.forEach((c, i) => {
+        const gd = c.gf - c.ga;
+        const tr = document.createElement("tr");
+        if (c.id === me.id) tr.className = "hl-row";
+        tr.innerHTML = `
+          <td><div style="display:flex;align-items:center;gap:6px;">${badgeSVG(c.c1, c.c2, c.code, 20)}<span>${i + 1}. ${c.name}</span></div></td>
+          <td>${c.p}</td><td>${c.w}</td><td>${c.d}</td><td>${c.l}</td>
+          <td>${gd > 0 ? "+" + gd : gd}</td><td><strong>${c.pts}</strong></td>
+        `;
+        tb.appendChild(tr);
+      });
+    }
+
+    function renderTransferView() {
+      const me = myClub();
+      const g = document.getElementById("transferGrid");
+      g.innerHTML = "";
+      state.market.forEach((m) => {
+        const div = document.createElement("div");
+        div.className = "r-row";
+        div.innerHTML = `
+          <div>
+            <strong>${m.name}</strong> <span style="color:#fde047;">[${m.pos}]</span>
+            <div style="color:#94a3b8;font-size:10px;">Narxi: $${m.price.toLocaleString()} • Maosh: $${m.wage}</div>
           </div>
-          <button class="${btnCls}" ${owned ? "disabled" : ""} onclick="${fn}">${btnText}</button>
-        </div>
-      `;
+          <div style="display:flex;gap:6px;align-items:center;">
+            <strong style="color:#38bdf8;">OVR ${m.ovr}</strong>
+            <button class="btn primary" ${m.bought ? "disabled" : ""}>${m.bought ? "Olingan" : "Sotib olish"}</button>
+          </div>
+        `;
+        div.querySelector("button").onclick = () => {
+          if (match.running || m.bought) return;
+          if (me.budget < m.price) return alert("Byudjet yetarli emas.");
+          me.budget -= m.price;
+          m.bought = true;
+          me.players.push({
+            id: m.id, name: m.name, pos: m.pos, ovr: m.ovr,
+            stamina: 100, goals: 0, wage: m.wage, starter: false
+          });
+          renderAll(); saveState();
+        };
+        g.appendChild(div);
+      });
     }
 
-    function renderMarket() {
-      if (!save) return;
-      const arr = grpFilter === "ALL" ? MARKET : MARKET.filter(x => x.grp === grpFilter);
-      document.getElementById("marketCards").innerHTML =
-        arr.map(m => playerCard(m, true, save.squad.some(s => s.id === m.id))).join("");
+    function renderClubView() {
+      const me = myClub();
+      const stCount = startersOf(me).length;
+      const bnCount = benchOf(me).length;
+      document.getElementById("fullSquadTitle").textContent =
+        `${me.name} — ${stCount} Asosiy + ${bnCount} Zaxira (Jami ${me.players.length})`;
+
+      const g = document.getElementById("fullSquadGrid");
+      g.innerHTML = "";
+      me.players.forEach((p) => {
+        const div = document.createElement("div");
+        div.className = "r-row";
+        div.innerHTML = `
+          <div>
+            <strong>${p.name}</strong> <span style="color:#fde047;">${p.pos}</span>
+            <div style="color:#94a3b8;font-size:10px;">${p.starter ? "Asosiy" : "Zaxira"} • Chidam: ${Math.round(p.stamina)}% • ⚽ ${p.goals}</div>
+          </div>
+          <div style="display:flex;gap:5px;align-items:center;">
+            <strong style="color:#38bdf8;">${p.ovr}</strong>
+            <button class="btn" data-a="tr">+1 ($3k)</button>
+            <button class="btn" data-a="rs">Dam</button>
+          </div>
+        `;
+        div.querySelector('[data-a="tr"]').onclick = () => {
+          if (match.running || p.ovr >= 98) return;
+          if (me.budget < 3000) return alert("Byudjet yetarli emas.");
+          me.budget -= 3000; p.ovr++; p.stamina = Math.max(30, p.stamina - 8);
+          renderAll(); saveState();
+        };
+        div.querySelector('[data-a="rs"]').onclick = () => {
+          if (match.running) return;
+          p.stamina = 100;
+          renderAll(); saveState();
+        };
+        g.appendChild(div);
+      });
     }
 
-    function render() {
-      if (!save) return;
+    function renderMatchPanel() {
+      const me = myClub();
+      const opp = currentOpponent();
+      const round = state.compMode === "ucl" ? state.roundUcl : state.roundLeague;
+
+      document.getElementById("mHomeName").textContent = me.name;
+      document.getElementById("mAwayName").textContent = opp.name;
+      document.getElementById("mHomeLogo").innerHTML = badgeSVG(me.c1, me.c2, me.code, 26);
+      document.getElementById("mAwayLogo").innerHTML = badgeSVG(opp.c1, opp.c2, opp.code, 26);
+
+      document.getElementById("mScore").textContent = `${match.hg} : ${match.ag}`;
+      document.getElementById("mMin").textContent = `${Math.min(90, match.min)}' • ${match.status}`;
+
+      const hp = match.tt > 0 ? Math.round((match.ht / match.tt) * 100) : 50;
+      const ap = 100 - hp;
+      document.getElementById("stPoss").textContent = `${hp}% - ${ap}%`;
+      document.getElementById("barH").style.width = `${hp}%`;
+      document.getElementById("barA").style.width = `${ap}%`;
+
+      document.getElementById("stShots").textContent = `${match.hs}(${match.hot}) - ${match.as}(${match.aot})`;
+      document.getElementById("stXg").textContent = `xG: ${match.hxg.toFixed(2)} - ${match.axg.toFixed(2)}`;
+      document.getElementById("stDang").textContent = `${match.hd} - ${match.ad}`;
+      document.getElementById("stStatus").textContent = `Holat: ${match.status}`;
+      document.getElementById("stRound").textContent = `${round}-tur (${state.compMode === "ucl" ? "UCL" : "LIGA"})`;
+
+      document.getElementById("modeLeagueBtn").classList.toggle("active", state.compMode === "league");
+      document.getElementById("modeUclBtn").classList.toggle("active", state.compMode === "ucl");
+      document.getElementById("cycleTacBtn").textContent = formations[state.formationIdx].name;
+    }
+
+    function renderTopHud() {
+      const me = myClub();
+      document.getElementById("hudClubLogo").innerHTML = badgeSVG(me.c1, me.c2, me.code, 30);
+      document.getElementById("hudClubName").textContent = me.name;
+      document.getElementById("hudLeagueInfo").textContent =
+        `${me.league} • ${startersOf(me).length} Asosiy / ${benchOf(me).length} Zaxira`;
+      document.getElementById("hudBudget").textContent = `$${me.budget.toLocaleString()}`;
+      document.getElementById("hudOvr").textContent = `OVR ${clubOvr(me)}`;
+      document.getElementById("hudSoundBtn").textContent = state.soundOn ? "Ovoz: Yoniq" : "Ovoz: O‘chiq";
+      document.getElementById("introSoundBtn").textContent = state.soundOn ? "Ovoz: Yoniq" : "Ovoz: O‘chiq";
+    }
+
+    function renderIntroGrid() {
+      const g = document.getElementById("introClubGrid");
+      g.innerHTML = "";
+      state.clubs.forEach((c) => {
+        const tile = document.createElement("div");
+        tile.className = `club-tile ${c.id === state.selectedClubId ? "active" : ""}`;
+        tile.innerHTML = `
+          ${badgeSVG(c.c1, c.c2, c.code, 28)}
+          <div><strong>${c.name}</strong><span>${c.league} • ${c.ovr}</span></div>
+        `;
+        tile.onclick = () => { state.selectedClubId = c.id; renderIntroGrid(); saveState(); };
+        g.appendChild(tile);
+      });
+    }
+
+    function switchView(name) {
+      state.activeView = name;
+      document.querySelectorAll(".nav-tile").forEach((b) => b.classList.toggle("active", b.dataset.view === name));
+      ["play", "tactics", "leagues", "ucl", "transfer", "club"].forEach((v) => {
+        document.getElementById(`view-${v}`).classList.toggle("hidden", v !== name);
+      });
+      saveState();
+    }
+
+    function renderAll() {
+      renderTopHud();
+      renderMatchPanel();
+      renderTacticsView();
+      renderLeaguesView();
+      renderUclView();
+      renderTransferView();
+      renderClubView();
+    }
+
+    // Tugmalar va hodisalar
+    document.getElementById("enterMenuBtn").onclick = () => {
+      state.onIntro = false;
       document.getElementById("introScreen").classList.add("hidden");
       document.getElementById("gameMain").classList.remove("hidden");
-      document.getElementById("resetBtn").classList.remove("hidden");
+      renderAll();
+      saveState();
+    };
 
-      document.getElementById("topClub").textContent = save.club;
-      document.getElementById("topManager").textContent = `Menejer: ${save.manager}`;
-      document.getElementById("hudCoins").textContent = save.coins;
-      document.getElementById("hudOvr").textContent = getAvgOvr();
-      document.getElementById("hudStad").textContent = `${save.stadium}-lv`;
-      document.getElementById("hudCup").textContent = save.cups;
-      document.getElementById("squadCount").textContent = save.squad.length;
-      document.getElementById("formationLabel").textContent = save.formation;
+    document.getElementById("backIntroBtn").onclick = () => {
+      if (match.running) return alert("Avval o‘yin tugashini kuting.");
+      state.onIntro = true;
+      document.getElementById("gameMain").classList.add("hidden");
+      document.getElementById("introScreen").classList.remove("hidden");
+      renderIntroGrid();
+      saveState();
+    };
 
-      document.getElementById("squadCards").innerHTML =
-        save.squad.map(p => playerCard(p, false, false)).join("");
+    document.querySelectorAll(".nav-tile").forEach((b) => {
+      b.onclick = () => switchView(b.dataset.view);
+    });
 
-      renderMarket();
+    document.getElementById("startLiveBtn").onclick = startLiveMatch;
+    document.getElementById("modeLeagueBtn").onclick = () => {
+      if (match.running) return;
+      state.compMode = "league"; renderAll(); saveState();
+    };
+    document.getElementById("modeUclBtn").onclick = () => {
+      if (match.running) return;
+      state.compMode = "ucl"; renderAll(); saveState();
+    };
+    document.getElementById("cycleTacBtn").onclick = () => {
+      state.formationIdx = (state.formationIdx + 1) % formations.length;
+      renderAll(); saveState();
+    };
 
-      const cap = 18000 + (save.stadium - 1) * 14000;
-      document.getElementById("stadName").textContent = `${save.stadium}-darajali Stadion`;
-      document.getElementById("stadDesc").textContent =
-        `Sig‘im: ${cap.toLocaleString()} tomoshabin • O‘yin bonusi: +${stadBonus()} tanga`;
-      document.getElementById("stadBtn").textContent = `Stadionni qurish (${stadCost()} tanga)`;
+    const toggleSound = () => { state.soundOn = !state.soundOn; renderTopHud(); saveState(); };
+    document.getElementById("introSoundBtn").onclick = toggleSound;
+    document.getElementById("hudSoundBtn").onclick = toggleSound;
 
-      const stgText = save.cup.active
-        ? CUP_STAGES[save.cup.idx].stage
-        : (save.cup.done ? "Yakunlangan" : "Boshlanmagan");
-      document.getElementById("cupStage").textContent = stgText;
-      document.getElementById("kickoffBtn").disabled = !save.cup.active || running;
+    document.getElementById("resetAllBtn").onclick = () => {
+      if (match.running) return;
+      clearInterval(match.timer);
+      const keepClub = state.selectedClubId;
+      state = createInitialState();
+      state.selectedClubId = keepClub;
+      state.onIntro = false;
+      match.min = 0; match.hg = 0; match.ag = 0;
+      renderAll(); saveState();
+    };
 
-      if (save.cup.active) {
-        const cur = CUP_STAGES[save.cup.idx];
-        document.getElementById("homeClubTitle").textContent = save.club;
-        document.getElementById("homeClubOvr").textContent = `OVR ${getAvgOvr()}`;
-        document.getElementById("awayClubTitle").textContent = cur.rival;
-        document.getElementById("awayClubOvr").textContent = `OVR ${cur.ovr}`;
-      }
-
-      paintPitch();
+    function loop() {
+      drawLivePitch();
+      requestAnimationFrame(loop);
     }
 
-    restore();
-    if (save) render();
-    else paintPitch();
+    if (!state.onIntro) {
+      document.getElementById("introScreen").classList.add("hidden");
+      document.getElementById("gameMain").classList.remove("hidden");
+    }
+    renderIntroGrid();
+    renderAll();
+    switchView(state.activeView || "play");
+    loop();
   </script>
 </body>
 </html>
